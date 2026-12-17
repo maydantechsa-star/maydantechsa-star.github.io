@@ -1,0 +1,3394 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ميدان تك | MaydanTech — تطبيق حضور العمال لشركات المقاولات والمعدات</title>
+<meta name="description" content="نظام حضور عمال لشركات المقاولات والمعدات الثقيلة: حضور وانصراف بصورة مباشرة وقراءة عدّاد، بأربع لغات منها الأردو والبشتو، مع إمكان إضافة لغات أخرى عند الطلب كالفارسية والبنغالية، ويعمل دون إنترنت، مع إمكان إضافة مساعد ذكاء اصطناعي في موقع شركتك أو تطبيقها. عرض إطلاق: شهر تجربة مجانية لأول 5 شركات، ثم باقات شهرية ثابتة تبدأ من 299 ريالًا. لكل شركة حسابها الخاص المعزول." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_SA" />
+<meta property="og:title" content="ميدان تك | MaydanTech — تطبيق حضور العمال، تجربة مجانية شهر لأول 5 شركات" />
+<meta property="og:description" content="حضور وانصراف بصورة مباشرة وقراءة عدّاد المعدة، بأربع لغات منها الأردو والبشتو، ولغات أخرى تُضاف عند الطلب، ويعمل دون إنترنت. لا خصم ولا تجديد تلقائي بعد التجربة دون موافقة الشركة. بعد التجربة باقات شهرية ثابتة تبدأ من 299 ريالًا، ولكل شركة حسابها الخاص المعزول." />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0a1e3c;
+    --navy-2:#0f2c56;
+    --navy-3:#163a6e;
+    --yellow:#f7b500;
+    --yellow-2:#ffc933;
+    --bg:#f4f7fc;
+    --surface:#ffffff;
+    --surface-2:#eaf0f9;
+    --ink:#12233f;
+    --muted:#51637e;
+    --line:#d8e2f0;
+    --ok:#12805c;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(10,30,60,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#071426;
+      --surface:#0d2142;
+      --surface-2:#122a52;
+      --ink:#eef3fb;
+      --muted:#a9bcd6;
+      --line:#213c66;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 68px);
+  }
+  h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif; line-height:1.35; margin:0}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid var(--yellow); outline-offset:2px; border-radius:6px}
+  input,select,textarea{font:inherit; color:inherit}
+  .wrap{width:min(1140px, 100% - 40px); margin-inline:auto}
+  section{scroll-margin-top:84px}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--navy) 94%, transparent);
+    backdrop-filter:blur(8px);
+    color:#fff;
+    border-bottom:3px solid var(--yellow);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; min-height:64px; flex-wrap:wrap; padding-block:8px}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Cairo",sans-serif; font-weight:800; font-size:1.05rem; text-decoration:none}
+  .brand .mark{
+    width:38px; height:38px; border-radius:11px; background:var(--yellow);
+    display:grid; place-items:center; flex:none;
+  }
+  .brand small{display:block; font-family:"IBM Plex Sans Arabic",sans-serif; font-weight:500; font-size:.72rem; color:#c9d8ef; line-height:1.3}
+  .brand-name{display:inline-flex; align-items:baseline; gap:.38em; direction:rtl; unicode-bidi:isolate; white-space:nowrap}
+  .brand-name .brand-sep{color:var(--yellow-2); font-weight:800}
+  .nav-links{margin-inline-start:auto; display:flex; gap:4px; flex-wrap:wrap; align-items:center}
+  .nav-links a{
+    text-decoration:none; color:#e6eefb; font-weight:600; font-size:.95rem;
+    padding:8px 13px; border-radius:999px; min-height:40px; display:inline-flex; align-items:center;
+  }
+  .nav-links a:hover{background:rgba(255,255,255,.12); color:#fff}
+  .nav-cta{
+    background:var(--yellow); color:#231a00; font-weight:800; text-decoration:none;
+    padding:8px 18px; border-radius:999px; min-height:40px; display:inline-flex; align-items:center;
+    font-size:.95rem; white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--yellow-2); color:#231a00}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%, rgba(247,181,0,.28), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 62%, var(--navy-3) 100%);
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero-in{
+    display:grid; grid-template-columns:1.08fr .92fr; gap:44px; align-items:center;
+    padding-block:56px 64px;
+  }
+  .hero .org{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(247,181,0,.16); border:1px solid rgba(247,181,0,.55);
+    padding:6px 14px; border-radius:999px; font-size:.92rem; font-weight:700; color:#ffe9ad;
+  }
+  .hero h1{font-size:clamp(2rem, 5.2vw, 3.3rem); font-weight:900; margin-top:18px}
+  .hero h1 .hl{color:var(--yellow-2)}
+  .hero .lead{margin-top:16px; font-size:1.13rem; color:#d7e4f6; max-width:34em}
+  .hero-points{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:10px}
+  .hero-points li{display:flex; gap:10px; align-items:flex-start; font-weight:600}
+  .hero-points .tick{
+    flex:none; width:26px; height:26px; border-radius:50%; background:var(--yellow);
+    display:grid; place-items:center; margin-top:3px;
+  }
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px;
+    padding:10px 24px; border-radius:14px; font-weight:700; text-decoration:none;
+    border:2px solid transparent; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-yellow{background:var(--yellow); color:#231a00}
+  .btn-yellow:hover{background:var(--yellow-2)}
+  .btn-ghost{border-color:rgba(255,255,255,.45); color:#fff; background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .hero-note{margin-top:14px; color:#bcd0ec; font-size:.94rem}
+
+  /* ---------- Phone mockup ---------- */
+  .phone-zone{display:flex; flex-direction:column; align-items:center; gap:18px}
+  .phone{
+    width:min(330px, 100%);
+    background:#0b1526;
+    border-radius:42px;
+    padding:12px;
+    box-shadow:0 30px 60px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.14);
+  }
+  .screen{
+    background:linear-gradient(180deg, #fdfefe, #eef3fa);
+    color:#12233f;
+    border-radius:32px;
+    overflow:hidden;
+    min-height:540px;
+    display:flex; flex-direction:column;
+  }
+  .screen-top{background:var(--navy-2); color:#fff; padding:20px 20px 18px; position:relative}
+  .screen-top::after{
+    content:""; position:absolute; inset-inline:0; bottom:0; height:4px; background:var(--yellow);
+  }
+  .statusbar{display:flex; justify-content:space-between; font-size:.72rem; color:#bcd0ec; margin-bottom:14px; direction:ltr}
+  .greet{font-family:"Cairo",sans-serif; font-weight:800; font-size:1.3rem; line-height:1.4}
+  .greet-sub{color:#c9d8ef; font-size:.92rem}
+  .screen-body{padding:18px; display:flex; flex-direction:column; gap:14px; flex:1}
+  .meter-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#fff; border:1px solid #dbe5f2; border-radius:14px; padding:10px 14px;
+    font-weight:600; font-size:.95rem;
+  }
+  .meter-row b{font-family:"Cairo",sans-serif; letter-spacing:.14em; color:var(--navy-2)}
+  .big-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .big-btn{
+    border-radius:18px; padding:18px 10px 14px; text-align:center;
+    font-family:"Cairo",sans-serif; font-weight:800; font-size:1.02rem; line-height:1.45;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .big-btn.in{background:var(--yellow); color:#231a00}
+  .big-btn.out{background:var(--navy-2); color:#fff}
+  .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .tile{
+    background:#fff; border:1px solid #dbe5f2; border-radius:14px; padding:12px 4px 9px;
+    text-align:center; font-size:.8rem; font-weight:700; color:var(--navy-2);
+    display:flex; flex-direction:column; align-items:center; gap:6px; line-height:1.4;
+  }
+  .big-btn,.tile{border:none; width:100%}
+  .screen-msg{
+    background:#fff7e0; border:1px solid #f0d48a; color:#6b4e00;
+    border-radius:14px; padding:10px 14px; font-size:.88rem; font-weight:600; line-height:1.6;
+  }
+  .offline-note{
+    margin-top:auto;
+    display:flex; gap:9px; align-items:flex-start;
+    background:#e7f6ef; border:1px solid #bfe6d4; color:#0c5c40;
+    border-radius:14px; padding:11px 14px; font-size:.88rem; font-weight:600; line-height:1.6;
+  }
+  .offline-note svg{flex:none; margin-top:3px}
+  .lang-pills{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+  .lang-pills button{
+    min-height:42px; padding:7px 18px; border-radius:999px;
+    border:1.5px solid rgba(255,255,255,.4); background:transparent; color:#fff; font-weight:700;
+  }
+  .lang-pills button[aria-pressed="true"]{background:var(--yellow); border-color:var(--yellow); color:#231a00}
+  .phone-hint{color:#c9d8ef; font-size:.9rem; text-align:center; margin-top:-6px}
+
+  /* ---------- Stats strip ---------- */
+  .stats{background:var(--yellow); color:#231a00}
+  .stats-in{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-block:20px}
+  .stat{text-align:center; padding-inline:8px}
+  .stat b{font-family:"Cairo",sans-serif; font-size:1.65rem; font-weight:900; display:block; line-height:1.3}
+  .stat span{font-weight:700; font-size:.95rem}
+
+  /* ---------- Sections ---------- */
+  .section{padding-block:64px}
+  .section.alt{background:var(--surface)}
+  .sec-head{max-width:46em; margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.55rem, 3.6vw, 2.15rem); font-weight:900}
+  .sec-head h2 .hl{color:#b97e00}
+  @media (prefers-color-scheme: dark){ .sec-head h2 .hl{color:var(--yellow-2)} }
+  .sec-head p{color:var(--muted); margin-top:10px; font-size:1.05rem}
+
+  .group-title{
+    display:flex; align-items:center; gap:12px; margin:38px 0 16px;
+    font-size:1.2rem; font-weight:800;
+  }
+  .group-title:first-of-type{margin-top:0}
+  .group-title::after{content:""; flex:1; height:2px; background:var(--line); border-radius:2px}
+  .group-title .dot{width:12px; height:12px; border-radius:4px; background:var(--yellow); flex:none}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; box-shadow:0 4px 14px rgba(10,30,60,.05);
+  }
+  .section.alt .card{background:var(--bg)}
+  .card .icon{
+    width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
+    background:var(--navy-2); color:var(--yellow-2); margin-bottom:14px;
+  }
+  .card h3{font-size:1.08rem; font-weight:800; margin-bottom:6px}
+  .card p{color:var(--muted); font-size:.98rem}
+
+  /* ---------- Pain points ---------- */
+  .pains{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .pain{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--bg); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .pain .x{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:#fdecec; color:#b42318; display:grid; place-items:center; margin-top:2px;
+  }
+  @media (prefers-color-scheme: dark){ .pain .x{background:#4a1d1d; color:#ffb4ab} }
+  .pain h3{font-size:1.02rem; font-weight:800}
+  .pain p{color:var(--muted); font-size:.96rem}
+  .pain p b{color:var(--ink)}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .step{
+    position:relative; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); padding:24px 18px 20px;
+  }
+  .section.alt .step{background:var(--bg)}
+  .step .num{
+    width:44px; height:44px; border-radius:50%;
+    background:var(--yellow); color:#231a00;
+    font-family:"Cairo",sans-serif; font-weight:900; font-size:1.25rem;
+    display:grid; place-items:center; margin-bottom:14px;
+    box-shadow:0 0 0 5px color-mix(in srgb, var(--yellow) 25%, transparent);
+  }
+  .step h3{font-size:1.02rem; font-weight:800; margin-bottom:6px}
+  .step p{color:var(--muted); font-size:.94rem}
+  .steps-note{
+    margin-top:22px; display:flex; gap:12px; align-items:flex-start;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; font-weight:600;
+  }
+  .steps-note svg{flex:none; margin-top:4px; color:#b97e00}
+  @media (prefers-color-scheme: dark){ .steps-note svg{color:var(--yellow-2)} }
+
+  /* ---------- Languages ---------- */
+  .langs{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .lang-card{
+    background:linear-gradient(165deg, var(--navy-2), var(--navy));
+    color:#fff; border-radius:var(--radius); padding:24px 20px;
+    border-top:5px solid var(--yellow);
+  }
+  .lang-card .name{font-family:"Cairo",sans-serif; font-weight:800; font-size:1.15rem}
+  .lang-card .sample{margin-top:12px; font-size:1.06rem; font-weight:600; color:#ffe9ad; line-height:1.7}
+  .lang-card .sample2{color:#c9d8ef; font-size:.95rem}
+  .lang-card[lang="en"] .sample, .lang-card[lang="en"] .sample2{direction:ltr; text-align:left}
+  .langs-note{
+    margin-top:18px; display:flex; gap:12px; align-items:flex-start;
+    background:var(--surface-2); border:1.5px dashed var(--yellow); border-radius:var(--radius);
+    padding:18px 20px; font-weight:600;
+  }
+  .langs-note svg{flex:none; margin-top:4px; color:#b97e00}
+  @media (prefers-color-scheme: dark){ .langs-note svg{color:var(--yellow-2)} }
+  .langs-note b{color:var(--ink)}
+
+  /* ---------- AI assistant ---------- */
+  .section.ai-section{padding-top:8px}
+  .ai-panel{
+    background:
+      radial-gradient(640px 380px at 8% -10%, rgba(247,181,0,.26), transparent 60%),
+      linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 64%, var(--navy-3) 100%);
+    color:#fff; border-radius:26px; padding:42px 38px;
+    display:grid; grid-template-columns:1.02fr .98fr; gap:38px; align-items:start;
+    border:2px solid var(--yellow);
+  }
+  .ai-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(247,181,0,.16); border:1px solid rgba(247,181,0,.55);
+    padding:6px 14px; border-radius:999px; font-size:.92rem; font-weight:700; color:#ffe9ad;
+  }
+  .ai-panel h2{font-size:clamp(1.55rem,3.6vw,2.15rem); font-weight:900; margin-top:16px}
+  .ai-panel h2 .hl{color:var(--yellow-2)}
+  .ai-lead{color:#d7e4f6; margin-top:12px; font-size:1.05rem; max-width:36em}
+  .ai-audiences{margin-top:26px; border-top:1px solid rgba(255,255,255,.18)}
+  .ai-audience{
+    display:grid; grid-template-columns:118px 1fr; gap:14px;
+    padding:15px 0; border-bottom:1px solid rgba(255,255,255,.18);
+  }
+  .ai-audience h3{font-size:1rem; font-weight:800; color:#ffe9ad}
+  .ai-audience p{color:#d7e4f6; font-size:.97rem}
+  .ai-note{
+    margin-top:22px; display:flex; gap:11px; align-items:flex-start;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:14px; padding:14px 16px; font-weight:600; font-size:.95rem; color:#e6eefb;
+  }
+  .ai-note svg{flex:none; margin-top:3px; color:var(--yellow-2)}
+  .ai-cta{margin-top:22px}
+  .ai-chat{
+    background:#f7faff; color:#12233f; border-radius:22px; overflow:hidden;
+    box-shadow:0 24px 48px rgba(0,0,0,.35);
+  }
+  .ai-chat-head{
+    background:var(--navy-2); color:#fff; padding:16px 20px;
+    display:flex; align-items:center; gap:12px; border-bottom:4px solid var(--yellow);
+  }
+  .ai-avatar{
+    width:42px; height:42px; border-radius:50%; flex:none;
+    background:var(--yellow); color:#231a00; display:grid; place-items:center;
+  }
+  .ai-chat-head b{font-family:"Cairo",sans-serif; font-size:1.05rem; display:block; line-height:1.4}
+  .ai-chat-head span{color:#c9d8ef; font-size:.88rem; font-weight:600}
+  .ai-chat-body{padding:20px; display:flex; flex-direction:column; gap:12px; min-height:252px}
+  .ai-bubble{max-width:88%; padding:12px 16px; border-radius:18px; line-height:1.7; font-weight:600}
+  .ai-bubble.q{
+    align-self:flex-start; background:var(--yellow); color:#231a00;
+    border-start-start-radius:6px;
+  }
+  .ai-bubble.a{
+    align-self:flex-end; background:#fff; border:1px solid #dbe5f2; color:#243b5e;
+    border-end-end-radius:6px; font-weight:500;
+  }
+  .ai-bubble.a b{color:#12233f}
+  .ai-chips{padding:0 20px 20px; display:flex; flex-wrap:wrap; gap:9px}
+  .ai-chips-label{width:100%; color:#51637e; font-weight:700; font-size:.92rem}
+  .ai-chips button{
+    min-height:44px; padding:8px 16px; border-radius:999px;
+    border:1.5px solid #b9cbe4; background:#fff; color:var(--navy-2); font-weight:700;
+  }
+  .ai-chips button:hover{border-color:var(--yellow); background:#fff7e0}
+  .ai-chips button[aria-pressed="true"]{background:var(--navy-2); border-color:var(--navy-2); color:#fff}
+  @media (max-width:960px){
+    .ai-panel{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .ai-panel{padding:28px 18px}
+    .ai-audience{grid-template-columns:1fr; gap:3px}
+    .ai-bubble{max-width:96%}
+    .ai-chat-body{min-height:0}
+  }
+
+  /* ---------- Pricing ---------- */
+  .launch-banner{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, var(--navy-3) 100%);
+    color:#fff; border-radius:22px; padding:26px 28px; margin-bottom:22px;
+    display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+    border:2px solid var(--yellow);
+  }
+  .launch-banner .badge{
+    flex:none; background:var(--yellow); color:#231a00; font-family:"Cairo",sans-serif;
+    font-weight:900; font-size:1.05rem; border-radius:14px; padding:12px 18px; text-align:center; line-height:1.45;
+  }
+  .launch-banner .badge small{display:block; font-family:"IBM Plex Sans Arabic",sans-serif; font-weight:700; font-size:.85rem}
+  .launch-banner p{color:#d7e4f6; flex:1; min-width:min(320px,100%)}
+  .launch-banner p b{color:#fff}
+
+  .pricing-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:20px; align-items:start}
+  .price-card{
+    background:var(--surface); border:2px solid var(--yellow); border-radius:22px;
+    padding:30px 28px; box-shadow:var(--shadow);
+  }
+  .section.alt .price-card{background:var(--bg)}
+  .price-card .plan{font-family:"Cairo",sans-serif; font-weight:800; font-size:1.15rem; color:var(--muted)}
+  .price-big{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .price-big b{font-family:"Cairo",sans-serif; font-size:3.4rem; font-weight:900; line-height:1.1}
+  .price-big span{font-weight:700; color:var(--muted); font-size:1.05rem}
+  .price-min{margin-top:6px; font-weight:700}
+  .price-list{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:11px}
+  .price-list li{display:flex; gap:10px; align-items:flex-start; font-weight:600}
+  .price-list .tick{
+    flex:none; width:24px; height:24px; border-radius:50%; background:var(--yellow);
+    display:grid; place-items:center; margin-top:3px;
+  }
+  .price-card .btn{width:100%; margin-top:24px}
+  .price-fine{margin-top:14px; color:var(--muted); font-size:.92rem; text-align:center}
+
+  .examples{display:grid; gap:14px}
+  .examples h3{font-size:1.12rem; font-weight:800}
+  .example{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 20px;
+  }
+  .section.alt .example{background:var(--bg)}
+  .example .workers{font-family:"Cairo",sans-serif; font-weight:800; font-size:1.08rem}
+  .example .workers small{display:block; font-family:"IBM Plex Sans Arabic",sans-serif; font-weight:600; color:var(--muted); font-size:.88rem}
+  .example .amount{margin-inline-start:auto; text-align:left}
+  .example .amount b{font-family:"Cairo",sans-serif; font-size:1.55rem; font-weight:900; color:#b97e00}
+  @media (prefers-color-scheme: dark){ .example .amount b{color:var(--yellow-2)} }
+  .example .amount span{display:block; color:var(--muted); font-weight:600; font-size:.9rem}
+
+  .calc{
+    margin-top:6px; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px;
+  }
+  .calc h3{font-size:1.08rem; font-weight:800; margin-bottom:6px}
+  .calc p{color:var(--muted); font-size:.95rem}
+  .calc-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:16px}
+  .calc-row label{font-weight:700}
+  .calc-row input[type="number"]{
+    width:110px; min-height:48px; padding:8px 12px; border-radius:12px;
+    border:1.5px solid var(--line); background:var(--surface); font-weight:800; text-align:center;
+  }
+  .calc-row input[type="range"]{flex:1; min-width:160px; accent-color:var(--yellow); height:48px}
+  .calc-out{display:flex; gap:14px; flex-wrap:wrap; margin-top:16px}
+  .calc-out .out{
+    flex:1; min-width:min(200px,100%); background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; padding:14px 18px;
+  }
+  .calc-out .out span{color:var(--muted); font-weight:700; font-size:.92rem; display:block}
+  .calc-out .out b{font-family:"Cairo",sans-serif; font-size:1.6rem; font-weight:900}
+  .calc-out .out small{display:block; color:var(--muted); font-weight:600}
+
+
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch}
+  .plan-card{
+    position:relative; background:var(--surface); border:1.5px solid var(--line); border-radius:22px;
+    padding:28px 24px 24px; display:flex; flex-direction:column;
+  }
+  .section.alt .plan-card{background:var(--bg)}
+  .plan-card.featured{border:2.5px solid var(--yellow); box-shadow:var(--shadow)}
+  .plan-tag{
+    position:absolute; top:-15px; inset-inline-start:22px; background:var(--yellow); color:#231a00;
+    font-family:"Cairo",sans-serif; font-weight:900; font-size:.88rem; padding:4px 16px; border-radius:999px;
+  }
+  .plan-name{font-family:"Cairo",sans-serif; font-weight:900; font-size:1.3rem}
+  .plan-for{color:var(--muted); font-weight:700; margin-top:2px}
+  .plan-price{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-top:14px}
+  .plan-price b{font-family:"Cairo",sans-serif; font-size:2.9rem; font-weight:900; line-height:1.1}
+  .plan-price span{font-weight:700; color:var(--muted)}
+  .plan-year{font-weight:700; color:#b97e00}
+  @media (prefers-color-scheme: dark){ .plan-year{color:var(--yellow-2)} }
+  .plan-list{list-style:none; margin:18px 0 22px; padding:0; display:grid; gap:10px; flex:1}
+  .plan-list li{display:flex; gap:9px; align-items:flex-start; font-weight:600; font-size:.97rem}
+  .plan-list .tick{flex:none; width:23px; height:23px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; margin-top:3px}
+  .plan-card .btn{width:100%}
+  .btn-navy{background:var(--navy-2); color:#fff}
+  .btn-navy:hover{background:var(--navy-3)}
+  .enterprise{
+    margin-top:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    background:var(--surface-2); border:1.5px dashed var(--line); border-radius:22px; padding:22px 26px;
+  }
+  .enterprise h3{font-size:1.18rem; font-weight:900}
+  .enterprise p{color:var(--muted); font-weight:600}
+  .enterprise .btn{margin-inline-start:auto}
+  .pricing-below{display:grid; grid-template-columns:1.05fr .95fr; gap:20px; margin-top:20px; align-items:start}
+  .included{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px}
+  .section.alt .included{background:var(--bg)}
+  .included h3{font-size:1.12rem; font-weight:800; margin-bottom:6px}
+  .included>p{color:var(--muted); font-size:.96rem}
+  @media (max-width:960px){ .plans{grid-template-columns:1fr} .pricing-below{grid-template-columns:1fr} .enterprise .btn{margin-inline-start:0} }
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid; gap:12px; max-width:820px}
+  details{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:4px 20px;
+  }
+  .section.alt details{background:var(--bg)}
+  summary{
+    cursor:pointer; font-weight:700; font-size:1.02rem;
+    padding:14px 0; min-height:48px; display:flex; align-items:center; gap:10px;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+"; margin-inline-start:auto; flex:none;
+    width:30px; height:30px; border-radius:50%; background:var(--surface-2);
+    display:grid; place-items:center; font-size:1.2rem; font-weight:700; color:var(--navy-2);
+  }
+  @media (prefers-color-scheme: dark){ summary::after{color:var(--yellow-2)} }
+  details[open ] summary::after{content:"−"}
+  details .answer{padding:0 0 18px; color:var(--muted)}
+
+  /* ---------- Trial / contact ---------- */
+  .trial{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, var(--navy-3) 100%);
+    color:#fff; border-radius:26px; padding:40px 34px;
+    display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;
+  }
+  .trial h2{font-size:clamp(1.45rem,3.4vw,2rem); font-weight:900}
+  .trial h2 .hl{color:var(--yellow-2)}
+  .trial .trial-lead{color:#d7e4f6; margin-top:12px; max-width:36em}
+  .trial-points{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px}
+  .trial-points li{display:flex; gap:10px; align-items:flex-start; font-weight:600}
+  .trial-points .tick{
+    flex:none; width:26px; height:26px; border-radius:50%; background:var(--yellow);
+    display:grid; place-items:center; margin-top:3px;
+  }
+  .trial-form{
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:18px; padding:24px;
+  }
+  .trial-form h3{font-size:1.08rem; font-weight:800; color:#ffe9ad; margin-bottom:6px}
+  .trial-form p{color:#d7e4f6; font-size:.95rem}
+  .field{margin-top:16px}
+  .field label{display:block; font-weight:700; margin-bottom:6px}
+  .field input, .field select{
+    width:100%; min-height:50px; padding:10px 16px; border-radius:12px;
+    border:1.5px solid rgba(255,255,255,.35); background:#fff; color:#12233f;
+  }
+  .field input::placeholder{text-align:right; color:#718096; opacity:1}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .trial-form .btn{width:100%; margin-top:20px}
+  .copy-status{margin-top:12px; font-weight:700; color:#9fe8c6; min-height:1.6em}
+  .copy-status.error{color:#ffb4ab}
+  .field input[aria-invalid="true"]{border-color:#ff8a80; box-shadow:0 0 0 3px rgba(255,138,128,.35)}
+  .request-text{margin-top:16px}
+  .request-text label{display:block; font-weight:700; margin-bottom:6px}
+  .request-text textarea{
+    width:100%; padding:14px 18px; border-radius:12px; line-height:1.8;
+    border:1.5px solid rgba(255,255,255,.35); background:#fff; color:#12233f; resize:vertical;
+    direction:rtl; text-align:right; unicode-bidi:plaintext; white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .trial-form .hint{margin-top:4px; font-size:.9rem; color:#bcd0ec}
+
+  footer{
+    background:var(--navy); color:#bcd0ec; padding-block:26px;
+    border-top:3px solid var(--yellow); font-size:.95rem;
+  }
+  .foot-in{display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+  footer b{color:#fff; font-family:"Cairo",sans-serif}
+
+  .wa-float{
+    position:fixed; z-index:60; inset-inline-end:10px;
+    bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);
+    width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+    background:#1faa55; color:#fff; text-decoration:none;
+    box-shadow:0 8px 20px rgba(7,40,24,.3); border:2px solid rgba(255,255,255,.92);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .wa-float:hover{background:#178a45}
+  .wa-float.is-hidden{opacity:0; transform:translateY(14px); pointer-events:none}
+  .wa-float svg{width:24px; height:24px; display:block}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px){
+    .hero-in{grid-template-columns:1fr; padding-block:42px 52px; gap:36px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .langs{grid-template-columns:repeat(2,1fr)}
+    .pricing-grid{grid-template-columns:1fr}
+    .trial{grid-template-columns:1fr}
+  }
+  @media (max-width: 600px){
+    /* ممر جانبي لزر واتساب العائم حتى لا يغطي النصوص أو الأزرار على الجوال */
+    .wrap{width:calc(100% - 74px); margin-inline-start:16px; margin-inline-end:auto}
+    .nav-in{width:calc(100% - 32px); margin-inline:auto}
+    section{scroll-margin-top:96px}
+    .nav-in{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; min-height:0; padding-block:6px 4px}
+    .brand{grid-column:1; grid-row:1; font-size:.94rem; gap:7px; min-width:0}
+    .brand small{display:none}
+    .brand .mark{width:30px; height:30px; border-radius:9px}
+    .brand .mark svg{width:18px; height:18px}
+    .nav-cta{grid-column:2; grid-row:1; margin-inline-start:0; padding:5px 11px; font-size:.86rem; min-height:34px}
+    .nav-links{
+      grid-column:1 / -1; grid-row:2; width:100%; margin-inline-start:0;
+      justify-content:space-between; gap:0; flex-wrap:nowrap;
+    }
+    .nav-links a{padding:4px 6px; font-size:.86rem; min-height:32px; white-space:nowrap}
+    .cards{grid-template-columns:1fr}
+    .pains{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .langs{grid-template-columns:1fr}
+    .stats-in{grid-template-columns:repeat(2,1fr); gap:18px 10px}
+    .section{padding-block:48px}
+    .trial{padding:28px 16px}
+    .trial-form{padding:20px 14px}
+    .field-row{grid-template-columns:1fr}
+    .screen{min-height:500px}
+    .price-big b{font-size:2.7rem}
+  }
+</style>
+  <style data-hatch-cvm-bundle></style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ميدان تك MaydanTech — تطبيق حضور العمال">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a1e3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <span>
+        <span class="brand-name"><span>ميدان تك</span><span class="brand-sep" aria-hidden="true">|</span><span dir="ltr">MaydanTech</span></span>
+        <small>تطبيق حضور العمال لشركات المقاولات والمعدات</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#features">المميزات</a>
+      <a href="#how">كيف تبدأ</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <a class="nav-cta" href="#trial">اطلب تجربة مجانية</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="org">عرض الإطلاق: شهر مجانًا لأول 5 شركات — وباقات تبدأ من 299 ريالًا شهريًا</span>
+        <h1>أنهِ فوضى الحضور والرواتب…<br /><span class="hl">حضور موثّق بالصورة، بلغة العامل</span></h1>
+        <p class="lead">
+          كل عامل يسجّل حضوره وانصرافه بصورة مباشرة وقراءة عدّاد المعدة، بلغته — عربية أو إنجليزية
+          أو أردو أو بشتو، ونضيف غيرها عند الطلب — وحتى في المواقع التي لا تصلها الشبكة.
+          ولكل شركة حسابها الخاص المعزول باسمها وبياناتها وحدها.
+          ويمكن إضافة <b>مساعد ذكاء اصطناعي</b> داخل تطبيق شركتك أو موقعها يجيب المدير والعمال وعملاءك بكلام واضح.
+        </p>
+        <ul class="hero-points">
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            لا كشوف ورقية ولا توقيع نيابة عن الغير: رمز شخصي من 8 أرقام يعمل على هاتف العامل فقط
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            واجهة كاملة بالأردو والبشتو، ولغات أخرى تُضاف عند الطلب، وزر مساعدة ينطق الشرح بلغة العامل
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            يُحفظ الحضور دون إنترنت ويُرسل تلقائيًا عند عودة الاتصال
+          </li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-yellow" href="#trial">اطلب تجربة مجانية</a>
+          <a class="btn btn-ghost" href="#pricing">شاهد الباقات والأسعار</a>
+          <a class="btn btn-ghost" href="https://wa.me/966510384871?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%20%D9%85%D9%86%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%AA%D9%83." target="_blank" rel="noopener">واتساب: <span dir="ltr">0510384871</span></a>
+        </div>
+        <p class="hero-note">شهر كامل مجانًا لأول 5 شركات، والإعداد والتدريب الأساسي مجانًا للعملاء الأوائل. وقبل انتهاء الشهر نتواصل معك: لا خصم ولا تجديد تلقائي دون موافقتك، وإلغاء في أي وقت دون التزام.</p>
+      </div>
+
+      <div class="phone-zone">
+        <div class="phone" aria-label="نموذج توضيحي لشاشة التطبيق">
+          <div class="screen" id="phoneScreen" lang="ar" dir="rtl">
+            <div class="screen-top">
+              <div class="statusbar" aria-hidden="true"><span>7:00</span><span>▂▄▆ ▰</span></div>
+              <div class="greet" data-i18n="greet">أهلاً بك</div>
+              <div class="greet-sub" data-i18n="sub">سجّل حضورك لهذا اليوم</div>
+            </div>
+            <div class="screen-body">
+              <div class="meter-row">
+                <span data-i18n="meter">قراءة العدّاد</span>
+                <b>12840</b>
+              </div>
+              <div class="big-btns">
+                <button type="button" class="big-btn in" data-demo="in">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span data-i18n="checkin">تسجيل الحضور</span>
+                </button>
+                <button type="button" class="big-btn out" data-demo="out">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                  <span data-i18n="checkout">تسجيل الانصراف</span>
+                </button>
+              </div>
+              <div class="tiles">
+                <button type="button" class="tile" data-demo="attendance">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span data-i18n="attendance">حضوري</span>
+                </button>
+                <button type="button" class="tile" data-demo="salary">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  <span data-i18n="salary">راتبي</span>
+                </button>
+                <button type="button" class="tile" data-demo="docs">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <span data-i18n="docs">مستنداتي</span>
+                </button>
+                <button type="button" class="tile" data-demo="help">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                  <span data-i18n="help">مساعدة</span>
+                </button>
+              </div>
+              <p class="screen-msg" id="screenMsg" role="status" aria-live="polite" hidden></p>
+              <div class="offline-note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>
+                <span data-i18n="offline">محفوظ دون إنترنت — سيُرسل تلقائيًا عند عودة الاتصال</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lang-pills" role="group" aria-label="جرّب تبديل لغة واجهة التطبيق">
+          <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" data-lang="ur" aria-pressed="false">اردو</button>
+          <button type="button" data-lang="ps" aria-pressed="false">پښتو</button>
+        </div>
+        <p class="phone-hint">جرّب بنفسك: بدّل اللغة واضغط أزرار الشاشة، وشاهد واجهة العامل تتغيّر كاملة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="wrap stats-in">
+      <div class="stat"><b>شهر مجانًا</b><span>تجربة لأول 5 شركات</span></div>
+      <div class="stat"><b>من 299 ريالًا</b><span>باقات شهرية ثابتة بعد التجربة</span></div>
+      <div class="stat"><b>4 لغات +</b><span>الأردو والبشتو، وغيرها عند الطلب</span></div>
+      <div class="stat"><b>دون إنترنت</b><span>حفظ وإرسال تلقائي لاحقًا</span></div>
+    </div>
+  </div>
+
+  <!-- Pain points -->
+  <section class="section alt" id="problems">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>مشاكل تعرفها جيدًا… <span class="hl">وحلّها هنا</span></h2>
+        <p>إذا كنت تدير عمالًا ومعدات في مواقع متفرقة، فهذه المواقف تتكرر عندك كل شهر. التطبيق بُني أصلًا لمعالجتها.</p>
+      </div>
+      <div class="pains">
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>كشف ورقي يوقّع فيه العامل عن زميله</h3>
+            <p>الحل: <b>رمز شخصي من 8 أرقام يعمل على هاتف العامل فقط</b>، وحضور وانصراف بصورة مباشرة، فلا تسجيل نيابة عن أحد.</p>
+          </div>
+        </article>
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>عمال لا يقرؤون العربية ولا الإنجليزية</h3>
+            <p>الحل: <b>واجهة كاملة بالأردو والبشتو</b>، وزر مساعدة ينطق شرح كل خطوة بلغة العامل، وأعذار تُقدَّم برسالة صوتية بلغته.</p>
+          </div>
+        </article>
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>مواقع عمل بلا شبكة ولا إنترنت</h3>
+            <p>الحل: <b>يُحفظ التسجيل على الهاتف</b> عند انقطاع الشبكة ويُرسل تلقائيًا عند عودتها، مع تنبيه إذا احتاج إعادة إرسال.</p>
+          </div>
+        </article>
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>نزاعات آخر الشهر حول الساعات والراتب</h3>
+            <p>الحل: العامل يرى <b>حضور الشهر وساعاته وأرباحه أولًا بأول</b>، وكشف حضور شهري للطباعة يعتمده الفورمان، وقسيمة راتب يوقّع عليها من التطبيق.</p>
+          </div>
+        </article>
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>ديزل وحوادث وبنشر بلا توثيق</h3>
+            <p>الحل: <b>إيصال الديزل يُرفع من التطبيق</b> ويرتبط بالمعدة واليوم، وبلاغ الحوادث والبنشر يصلك فور حدوثه، مع قراءة عدّاد المعدة عند كل حضور وانصراف.</p>
+          </div>
+        </article>
+        <article class="pain">
+          <span class="x" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+          <div>
+            <h3>إقامات ورخص تنتهي دون أن تنتبه</h3>
+            <p>الحل: <b>مستندات العامل محفوظة في التطبيق</b> — الإقامة والرخصة وبطاقة السائق — مع تنبيه قبل انتهاء أي مستند.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>ما الذي تحصل عليه شركتك؟ <span class="hl">نظام كامل، لا مجرد بصمة</span></h2>
+        <p>من حضور الصباح إلى قسيمة الراتب آخر الشهر: كل ما يوثّق يوم العامل والمعدة في تطبيق واحد على هاتف العامل نفسه.</p>
+      </div>
+
+      <h3 class="group-title"><span class="dot" aria-hidden="true"></span>ضبط الحضور</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>دخول برمز شخصي</h3>
+          <p>يدخل كل عامل برمز شخصي من 8 أرقام، ولا يعمل حسابه إلا على هاتفه هو، فلا يستطيع أحد التسجيل نيابة عنه.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <h3>حضور وانصراف بصورة مباشرة</h3>
+          <p>يسجّل العامل حضوره وانصرافه بصورة مباشرة من موقع العمل، مع إدخال قراءة عدّاد المعدة في اللحظة نفسها.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a11 11 0 0 1 14.2 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><path d="M2 8.8a16 16 0 0 1 4.2-2.8M22 8.8a16 16 0 0 0-4.2-2.8"/><path d="M12 20h.01"/><path d="m3 3 18 18"/></svg></div>
+          <h3>يعمل دون إنترنت</h3>
+          <p>يُحفظ التسجيل على الهاتف عند انقطاع الشبكة ويُرسل تلقائيًا عند عودتها، مع تنبيه واضح إذا احتاج التسجيل إلى إعادة إرسال.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8v8M14 8v8"/></svg></div>
+          <h3>توقّف العمل وسببه</h3>
+          <p>عند توقّف العمل يسجّل العامل التوقّف وسببه من التطبيق مباشرة، فيصلك السبب موثّقًا بوقته بدل التخمين آخر الشهر.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>العمل الإضافي وسببه</h3>
+          <p>تُسجَّل ساعات العمل الإضافي مع سببها، لتُحتسب للعامل بوضوح ضمن ساعات الشهر وأرباحه.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
+          <h3>حضور الشهر وساعاته</h3>
+          <p>يرى العامل حضوره خلال الشهر وساعات عمله وأرباحه أولًا بأول، فتقلّ مراجعات الإدارة ونزاعات الرواتب.</p>
+        </article>
+      </div>
+
+      <h3 class="group-title"><span class="dot" aria-hidden="true"></span>المعدة والموقع</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M16 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 5"/></svg></div>
+          <h3>إيصال الديزل</h3>
+          <p>يرفع العامل إيصال تعبئة الديزل من التطبيق، فيرتبط بالمعدة ويوم العمل دون أوراق قد تضيع.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <h3>بلاغ الحوادث والبنشر</h3>
+          <p>يُبلّغ العامل عن الحوادث أو بنشر الإطارات فور حدوثها، لتصلك صورة واضحة وتتحرك بسرعة.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4M8 23h8"/></svg></div>
+          <h3>الأعذار الصوتية والتقرير الطبي</h3>
+          <p>يقدّم العامل عذره برسالة صوتية بلغته، أو يرفع التقرير الطبي من التطبيق عند الحاجة.</p>
+        </article>
+      </div>
+
+      <h3 class="group-title"><span class="dot" aria-hidden="true"></span>الراتب والمستندات والتواصل</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div>
+          <h3>كشف حضور شهري</h3>
+          <p>كشف حضور شهري جاهز للطباعة، يعتمده الفورمان بتوقيعه، فيكون مرجعًا واضحًا للعامل والإدارة معًا.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+          <h3>قسيمة الراتب ومستحقات نهاية الخدمة</h3>
+          <p>يطلع العامل على قسيمة راتبه ويوقّع عليها من التطبيق، ويرى مستحقات نهاية خدمته بوضوح.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 9h5M14 13h5"/></svg></div>
+          <h3>المستندات وتنبيه الانتهاء</h3>
+          <p>الإقامة والرخصة وبطاقة السائق محفوظة في التطبيق، مع تنبيه قبل انتهاء أي مستند حتى لا تُفاجأ بانتهائه.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>رسائل الإدارة وطلب السلفة</h3>
+          <p>تصل رسائل إدارتك إلى العامل داخل التطبيق، ويستطيع طلب سلفة منه دون مراجعات ورقية.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>الإنذارات وحق الاعتراض</h3>
+          <p>يؤكّد العامل استلام الإنذار بصورة سيلفي، وله حق الاعتراض عليه خلال 30 يومًا من التطبيق نفسه، فتكون إجراءاتك موثّقة.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <h3>زر مساعدة ينطق بلغة العامل</h3>
+          <p>زر المساعدة يشرح كل خطوة وينطقها بصوت واضح بلغة العامل، فيقلّ اعتمادك على المترجمين والمشرفين في الشرح اليومي.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI assistant -->
+  <section class="section ai-section" id="ai-assistant">
+    <div class="wrap">
+      <div class="ai-panel">
+        <div>
+          <span class="ai-badge">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            إضافة جديدة لعملاء ميدان تك
+          </span>
+          <h2>مساعد ذكاء اصطناعي <span class="hl">داخل موقع شركتك أو تطبيقها</span></h2>
+          <p class="ai-lead">
+            نضيف لشركتك مساعدًا ذكيًا يعرف شغلها ويجيب بكلام واضح، بدل البحث في الشاشات والتقارير.
+            اسأله بالعربية عن الحضور أو الرواتب أو المعدات، فيلخّص لك ما تحتاجه ويقترح الخطوة التالية،
+            ويرجع إليك قبل تنفيذ أي قرار.
+          </p>
+          <div class="ai-audiences">
+            <div class="ai-audience">
+              <h3>للمدير</h3>
+              <p>«من تغيّب اليوم؟» «لخّص لي هذا الأسبوع» «أي مستندات تنتهي قريبًا؟» — إجابات سريعة من بيانات شركتك، وتنبيهات وملخصات دون فتح عشر شاشات.</p>
+            </div>
+            <div class="ai-audience">
+              <h3>للعامل</h3>
+              <p>يشرح له خطوات الحضور والعذر وطلب السلفة بلغته — عربية أو أردو أو بشتو وغيرها — كتابة أو صوتًا، فيقلّ اعتماده على المشرف والمترجم.</p>
+            </div>
+            <div class="ai-audience">
+              <h3>لزوار موقعك</h3>
+              <p>يرد على أسئلة عملائك عن خدمات شركتك في أي وقت، ويجمع طلباتهم ويرسلها إليك مرتبة، فلا يضيع عميل لأنك مشغول في الميدان.</p>
+            </div>
+          </div>
+          <div class="ai-note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <p>المساعد إضافة اختيارية تُبنى على احتياج شركتك: نحدد معك أين يعمل — في التطبيق أو الموقع أو كليهما — وما الذي يصل إليه حسب صلاحيات كل مستخدم، وتُتفق تفاصيله معك قبل أي التزام.</p>
+          </div>
+          <a class="btn btn-yellow ai-cta" href="#trial">اطلب المساعد الذكي لشركتك</a>
+        </div>
+
+        <div class="ai-chat" aria-label="مثال توضيحي لحوار مع المساعد الذكي">
+          <div class="ai-chat-head">
+            <span class="ai-avatar" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01" stroke-width="2.8"/></svg>
+            </span>
+            <span>
+              <b>مساعد شركتك الذكي</b>
+              <span>مثال توضيحي — جرّب الأسئلة أسفل المحادثة</span>
+            </span>
+          </div>
+          <div class="ai-chat-body" aria-live="polite">
+            <p class="ai-bubble q" id="aiQuestion">من تغيّب اليوم؟</p>
+            <p class="ai-bubble a" id="aiAnswer">سجّل <b>28 عاملًا</b> حضورهم حتى الآن، وعاملان لم يسجّلا بعد: أحدهما قدّم عذرًا صوتيًا بانتظار اعتمادك. هل تريد أن أرسل تذكيرًا للآخر؟</p>
+          </div>
+          <div class="ai-chips" role="group" aria-label="أسئلة تجريبية للمساعد الذكي">
+            <span class="ai-chips-label">اسأل المساعد:</span>
+            <button type="button" data-ai-q="absent" aria-pressed="true">من تغيّب اليوم؟</button>
+            <button type="button" data-ai-q="week" aria-pressed="false">لخّص لي هذا الأسبوع</button>
+            <button type="button" data-ai-q="diesel" aria-pressed="false">كم صرفنا ديزل هذا الشهر؟</button>
+            <button type="button" data-ai-q="message" aria-pressed="false">اكتب رسالة للعمال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to start -->
+  <section class="section alt" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>كيف تبدأ شركتك؟ <span class="hl">أربع خطوات</span></h2>
+        <p>لا أجهزة بصمة ولا تركيب في المواقع: التطبيق يعمل على هواتف عمالك الحالية.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>اطلب التجربة المجانية</h3>
+          <p>أرسل طلبك من أسفل هذه الصفحة، وسنرتّب معك بدء شهر التجربة المجانية إن كنت من أول 5 شركات.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>تختار طريقة تسجيل عمالك</h3>
+          <p>نفتح لشركتك حسابها الخاص المعزول باسمها ونجهّز لك النظام ونعلّمك، <b>وأنت تسجّل عمالك بنفسك من لوحة الإدارة، وبياناتك عندك وفي حسابك</b>. وإذا حبيت، نساعدك في الإعداد الأول: ترسل لنا ملفًا من عندك بعد الاتفاق، وندخله لك مرة واحدة، وبعدها أنت تدير كل شيء. القرار لك.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>تدريب أساسي لعمالك</h3>
+          <p>يختار كل عامل لغته — عربية أو إنجليزية أو أردو أو بشتو — ويتعلّم التسجيل بخطوات بسيطة وزر مساعدة ناطق.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">4</div>
+          <h3>تابع وقيّم خلال الشهر</h3>
+          <p>جرّب النظام شهرًا كاملًا مع عمالك ومواقعك، ثم قرّر الاشتراك بسعر الإطلاق إن ناسبك.</p>
+        </article>
+      </div>
+      <div class="steps-note">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6a11 11 0 0 1 14.2 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><path d="M12 20h.01"/><path d="m3 3 18 18"/></svg>
+        <p>مواقعك بلا شبكة؟ لا مشكلة. يُحفظ تسجيل العامل على هاتفه ويُرسل تلقائيًا عند عودة الاتصال، وإذا احتاج إلى إعادة إرسال يصله تنبيه بذلك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section class="section" id="languages">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>أربع لغات الآن… <span class="hl">ونضيف لغتكم عند الطلب</span></h2>
+        <p>يعمل التطبيق حاليًا بالعربية والإنجليزية والأردو والبشتو، بواجهة كاملة بكل لغة: لا ترجمة جزئية ولا أزرار غامضة، وكل شاشة وشرح وزر المساعدة الناطق يعمل بلغة العامل التي يختارها.</p>
+      </div>
+      <div class="langs">
+        <article class="lang-card" lang="ar">
+          <div class="name">العربية</div>
+          <p class="sample">أهلاً بك</p>
+          <p class="sample2">سجّل حضورك لهذا اليوم</p>
+        </article>
+        <article class="lang-card" lang="en">
+          <div class="name">English</div>
+          <p class="sample">Welcome</p>
+          <p class="sample2">Record your attendance for today</p>
+        </article>
+        <article class="lang-card" lang="ur" dir="rtl">
+          <div class="name">اردو</div>
+          <p class="sample">خوش آمدید</p>
+          <p class="sample2">آج کی حاضری درج کریں</p>
+        </article>
+        <article class="lang-card" lang="ps" dir="rtl">
+          <div class="name">پښتو</div>
+          <p class="sample">ښه راغلاست</p>
+          <p class="sample2">نننۍ حاضري ثبت کړئ</p>
+        </article>
+      </div>
+      <div class="langs-note">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <p><b>عمالك يتكلمون لغة أخرى؟ نضيفها لكم.</b> عند الطلب نضيف لغات أخرى مثل <b>الفارسية والبنغالية</b> وغيرها حسب جنسيات عمال شركتك، بواجهة وشرح ناطق بنفس الأسلوب. أخبرنا باللغات التي تحتاجها عند طلب التجربة، ونرتّب إضافتها لشركتك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section alt" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>باقات شهرية ثابتة… <span class="hl">تعرف تكلفتك قبل أن تبدأ</span></h2>
+        <p>لا حسابات معقدة ولا مفاجآت آخر الشهر: اختر الباقة حسب عدد عمالك، وكل المميزات مشمولة في كل باقة، دون رسوم أجهزة أو تركيب. جرّب أولًا شهرًا مجانًا، ثم اشترك إن ناسبك النظام، وألغِ في أي وقت.</p>
+      </div>
+
+      <div class="launch-banner">
+        <div class="badge">شهر مجانًا<small>لأول 5 شركات</small></div>
+        <p>
+          <b>عرض الإطلاق:</b> أول 5 شركات تطلب التجربة تحصل على <b>شهر كامل مجانًا</b>،
+          مع <b>الإعداد والتدريب الأساسي مجانًا</b> للعملاء الأوائل.
+          وقبل انتهاء الشهر نتواصل معك لسماع رأيك: <b>لا خصم ولا تجديد تلقائي دون موافقتك</b> —
+          إن أعجبك النظام تكمل بالاشتراك في الباقة المناسبة لعدد عمالك، وإن لم تكمل يتوقف الحساب بعد انتهاء التجربة دون أي التزام.
+        </p>
+      </div>
+
+      <div class="plans">
+        <article class="plan-card">
+          <p class="plan-name">الأساسية</p>
+          <p class="plan-for">حتى 20 عاملًا</p>
+          <div class="plan-price"><b>299</b><span>ريالًا / شهر</span></div>
+          <p class="plan-year">أو 2,990 ريالًا سنويًا — شهران مجانًا، توفّر 598 ريالًا</p>
+          <ul class="plan-list">
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كل المميزات: الحضور بالصورة والعدّاد، أربع لغات، العمل دون إنترنت</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الرواتب والمستندات والإنذارات ورسائل الإدارة</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>حساب خاص معزول لشركتك باسمها وبياناتها وحدها</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>مثالية للمؤسسات الصغيرة وبداية التنظيم</li>
+          </ul>
+          <a class="btn btn-navy" href="#trial" data-plan-workers="20" data-plan-name="الأساسية" data-plan-price="299" aria-label="اطلب تجربة مجانية — باقة الأساسية حتى 20 عاملًا">اطلب تجربة مجانية</a>
+        </article>
+        <article class="plan-card featured">
+          <span class="plan-tag">الأكثر طلبًا</span>
+          <p class="plan-name">النمو</p>
+          <p class="plan-for">حتى 50 عاملًا</p>
+          <div class="plan-price"><b>499</b><span>ريالًا / شهر</span></div>
+          <p class="plan-year">أو 4,990 ريالًا سنويًا — شهران مجانًا، توفّر 998 ريالًا</p>
+          <ul class="plan-list">
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كل المميزات: الحضور بالصورة والعدّاد، أربع لغات، العمل دون إنترنت</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الرواتب والمستندات والإنذارات ورسائل الإدارة</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>حساب خاص معزول لشركتك باسمها وبياناتها وحدها</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>مثالية لشركات المقاولات والمعدات المتوسطة</li>
+          </ul>
+          <a class="btn btn-yellow" href="#trial" data-plan-workers="50" data-plan-name="النمو" data-plan-price="499" aria-label="اطلب تجربة مجانية — باقة النمو حتى 50 عاملًا">اطلب تجربة مجانية</a>
+        </article>
+        <article class="plan-card">
+          <p class="plan-name">الاحترافية</p>
+          <p class="plan-for">حتى 100 عاملًا</p>
+          <div class="plan-price"><b>899</b><span>ريالًا / شهر</span></div>
+          <p class="plan-year">أو 8,990 ريالًا سنويًا — شهران مجانًا، توفّر 1,798 ريالًا</p>
+          <ul class="plan-list">
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>كل المميزات: الحضور بالصورة والعدّاد، أربع لغات، العمل دون إنترنت</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الرواتب والمستندات والإنذارات ورسائل الإدارة</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>حساب خاص معزول لشركتك باسمها وبياناتها وحدها</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>للمواقع المتعددة وأساطيل المعدات الأكبر</li>
+          </ul>
+          <a class="btn btn-navy" href="#trial" data-plan-workers="100" data-plan-name="الاحترافية" data-plan-price="899" aria-label="اطلب تجربة مجانية — باقة الاحترافية حتى 100 عاملًا">اطلب تجربة مجانية</a>
+        </article>
+      </div>
+
+      <div class="enterprise">
+        <div>
+          <h3>أكثر من 100 عامل؟ سعر خاص لشركتك</h3>
+          <p>نرتّب لك عرضًا يناسب عدد عمالك ومواقعك، مع نفس المميزات وحساب شركتك الخاص المعزول.</p>
+        </div>
+        <a class="btn btn-navy" href="#trial" data-plan-workers="101" data-plan-special="true">اطلب عرضك الخاص</a>
+      </div>
+
+      <div class="pricing-below">
+        <div class="calc">
+          <h3>أي باقة تناسب شركتك؟</h3>
+          <p>حرّك المؤشر أو اكتب عدد عمالك، وسنقترح عليك الباقة المناسبة وتكلفتها الشهرية والسنوية.</p>
+          <div class="calc-row">
+            <label for="workersNum">عدد العمال</label>
+            <input type="number" id="workersNum" min="1" max="2000" step="1" value="50" inputmode="numeric" />
+            <input type="range" id="workersRange" min="0" max="300" step="1" value="50" aria-label="عدد العمال بالمؤشر" />
+          </div>
+          <div class="calc-out">
+            <div class="out">
+              <span>الباقة المقترحة</span>
+              <b id="planOut">النمو</b>
+              <small id="planNote">حتى 50 عاملًا</small>
+            </div>
+            <div class="out">
+              <span>الاشتراك الشهري</span>
+              <b id="monthlyOut">499 ريالًا</b>
+              <small id="monthlyNote">لـ50 عاملًا</small>
+            </div>
+            <div class="out">
+              <span>الاشتراك السنوي (شهران مجانًا)</span>
+              <b id="yearlyOut">4,990 ريالًا</b>
+              <small id="yearlyNote">تدفع 10 أشهر بدل 12 — توفّر 998 ريالًا</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="included">
+          <h3>كل باقة تشمل، دون استثناء</h3>
+          <p>لا مميزات محجوبة ولا إضافات مفاجئة:</p>
+          <ul class="price-list">
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>شهر تجربة مجانية لأول 5 شركات قبل أي دفع</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الإعداد والتدريب الأساسي مجانًا للعملاء الأوائل</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الاشتراك السنوي بشهرين مجانًا — تدفع 10 أشهر عن السنة كاملة</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>إلغاء في أي وقت، دون عقود طويلة أو التزام</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>حساب خاص معزول لشركتك: عمالك وبياناتك لا يراها غيرك</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>أربع لغات جاهزة، وإضافة لغات أخرى عند الطلب كالفارسية والبنغالية</li>
+            <li><span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>لا خصم ولا تجديد تلقائي بعد التجربة دون موافقة شركتك</li>
+          </ul>
+          <p class="price-fine">هذه أسعار إطلاق قابلة للتعديل، وتُثبَّت لك عند بدء اشتراكك وفق ما يُتفق عليه.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>أسئلة <span class="hl">أصحاب الشركات</span></h2>
+        <p>أهم ما تحتاج معرفته قبل طلب التجربة المجانية.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>كيف تعمل التجربة المجانية؟</summary>
+          <p class="answer">أول 5 شركات تطلب التجربة تحصل على شهر كامل مجانًا، يشمل الإعداد والتدريب الأساسي. تستخدم النظام مع عمالك ومواقعك الحقيقية، وقبل انتهاء الشهر نتواصل معك لسماع رأيك، ثم تقرّر الاشتراك بإحدى باقات الإطلاق أو التوقف، دون أي التزام.</p>
+        </details>
+        <details>
+          <summary>ماذا يحدث بعد انتهاء الشهر المجاني؟ هل يُخصم مني تلقائيًا؟</summary>
+          <p class="answer">لا. نتواصل مع شركتك قبل انتهاء الشهر المجاني، ولا يوجد أي خصم أو تجديد تلقائي دون موافقتها. إن أعجبها النظام تكمل بالاشتراك في الباقة المناسبة لعدد عمالها وتستمر بياناتها كما هي. وإن لم ترغب في الإكمال يتوقف الحساب بعد انتهاء التجربة، ولا تُحذف بياناتها فورًا: تُحفظ لمدة 30 يومًا لتتمكن من إعادة التفعيل أو طلب نسخة منها، ثم تُحذف بعد ذلك.</p>
+        </details>
+        <details>
+          <summary>عمالي يتكلمون الفارسية أو البنغالية أو لغة أخرى، هل تضيفونها؟</summary>
+          <p class="answer">نعم، عند الطلب. يعمل التطبيق حاليًا بالعربية والإنجليزية والأردو والبشتو، ونضيف لشركتك لغات أخرى مثل الفارسية والبنغالية وغيرها حسب جنسيات عمالك، بواجهة كاملة وشرح ناطق بلغة العامل. اذكر اللغات التي تحتاجها في طلب التجربة، ونرتّب إضافتها مع إعداد حساب شركتك.</p>
+        </details>
+        <details>
+          <summary>هل بيانات شركتي معزولة عن الشركات الأخرى؟</summary>
+          <p class="answer">نعم. المنصة واحدة، لكن لكل شركة حسابها الخاص المعزول باسمها: عمالها ومواقعها وحضورهم ورواتبهم لا يراها إلا مسؤولو شركتك، ولا تختلط ببيانات أي شركة أخرى. والعامل يدخل برمز شركته ورمزه الشخصي فيرى واجهة شركته بلغته.</p>
+        </details>
+        <details>
+          <summary>كم ستدفع شركتي بالضبط؟</summary>
+          <p class="answer">باقات شهرية ثابتة حسب عدد العمال: الأساسية حتى 20 عاملًا بـ299 ريالًا شهريًا، والنمو حتى 50 عاملًا بـ499 ريالًا (الأكثر طلبًا)، والاحترافية حتى 100 عامل بـ899 ريالًا، وأكثر من 100 عامل بسعر خاص يُتفق عليه. والاشتراك السنوي بشهرين مجانًا، أي تدفع 10 أشهر عن السنة كاملة، ويمكنك الإلغاء في أي وقت. هذه أسعار إطلاق قابلة للتعديل، وتُثبَّت عند بدء اشتراكك وفق ما يُتفق عليه.</p>
+        </details>
+        <details>
+          <summary>هل يحتاج العامل إلى هاتف خاص أو جهاز بصمة؟</summary>
+          <p class="answer">لا. يعمل التطبيق على هاتف العامل نفسه، ويدخل برمز شخصي من 8 أرقام لا يعمل إلا على هاتفه، ويسجّل حضوره بصورة مباشرة وقراءة عدّاد المعدة.</p>
+        </details>
+        <details>
+          <summary>عمالي يتكلمون الأردو والبشتو، هل سيفهمون التطبيق؟</summary>
+          <p class="answer">نعم، هذه نقطة قوة النظام: الواجهة كاملة حاليًا بالعربية والإنجليزية والأردو والبشتو، وزر المساعدة يشرح كل خطوة وينطقها بلغة العامل، ويقدّم العامل عذره برسالة صوتية بلغته. وإذا كانت لدى عمالك لغة أخرى كالفارسية أو البنغالية، نضيفها عند الطلب حسب جنسيات عمال شركتك.</p>
+        </details>
+        <details>
+          <summary>مواقعنا بعيدة والشبكة ضعيفة، هل ينفع النظام؟</summary>
+          <p class="answer">نعم. يُحفظ تسجيل الحضور والانصراف على هاتف العامل عند انقطاع الشبكة ويُرسل تلقائيًا عند عودة الاتصال، مع تنبيه واضح إذا احتاج التسجيل إلى إعادة إرسال.</p>
+        </details>
+        <details>
+          <summary>من يسجّل معلومات عمالنا في النظام؟</summary>
+          <p class="answer">القرار لك، وعندك خياران. الأول: نجهّز لك النظام ونعلّمك، وأنت تسجّل عمالك بنفسك من لوحة الإدارة، وبياناتك عندك وفي حسابك. والثاني إذا حبيت الراحة: نساعدك في الإعداد الأول، فترسل لنا ملفًا من عندك بعد الاتفاق، وندخله لك مرة واحدة، وبعدها أنت تدير كل شيء بنفسك. في الحالتين حساب شركتك خاص ومعزول باسمها، ولا نطلب منك معلومات عمالك قبل الاتفاق.</p>
+        </details>
+        <details>
+          <summary>ماذا يشمل الإعداد والتدريب المجاني؟</summary>
+          <p class="answer">للعملاء الأوائل: تجهيز نظام شركتك وحسابها الخاص، وشرح أساسي لطريقة تسجيل عمالك من لوحة الإدارة واختيار اللغة، حتى يبدأ فريقك العمل بالنظام من أول يوم. وتسجيل العمال بيدك أنت من لوحة الإدارة وبياناتك عندك وفي حسابك، أو — إذا اخترت — نساعدك في الإعداد الأول بملف ترسله من عندك بعد الاتفاق وندخله مرة واحدة، ثم تدير كل شيء بنفسك.</p>
+        </details>
+        <details>
+          <summary>هل يمكن إضافة مساعد ذكاء اصطناعي إلى موقع شركتي أو تطبيقها؟</summary>
+          <p class="answer">نعم. نضيف لشركتك مساعدًا ذكيًا يعمل داخل تطبيقها فيجيب المدير عن الحضور والرواتب والمعدات ويلخّص له التقارير، ويشرح للعامل خطوات التسجيل والعذر وطلب السلفة بلغته، أو يعمل في موقع شركتك فيرد على أسئلة عملائها ويجمع طلباتهم ويرسلها إليك مرتبة. المساعد إضافة اختيارية تُبنى على احتياج شركتك، ويُضبط وصوله حسب صلاحيات كل مستخدم ويرجع إليك قبل تنفيذ أي قرار، وتُتفق تفاصيله معك قبل أي التزام. اختر رغبتك في نموذج الطلب أسفل الصفحة وسنناقشها معك.</p>
+        </details>
+        <details>
+          <summary>هل الأسعار نهائية؟</summary>
+          <p class="answer">المعروض هنا أسعار إطلاق تجريبية قابلة للتعديل مع تطوّر النظام وعدد العملاء. عند طلب التجربة نؤكد لك السعر الذي سيُطبَّق على شركتك قبل أي التزام.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trial request -->
+  <section class="section alt" id="trial">
+    <div class="wrap">
+      <div class="trial">
+        <div>
+          <h2>اطلب <span class="hl">تجربتك المجانية</span> الآن</h2>
+          <p class="trial-lead">
+            شهر كامل مجانًا لأول 5 شركات، مع إعداد وتدريب أساسي مجانًا للعملاء الأوائل.
+            املأ بيانات شركتك، وسنفتح لك واتساب ميدان تك على الرقم <span dir="ltr">0510384871</span> بنص طلب جاهز للإرسال.
+            وللتواصل بالبريد: <a href="mailto:maydantech.sa@gmail.com" style="font-weight:700;color:#ffe9ad;overflow-wrap:anywhere"><span dir="ltr">maydantech.sa@gmail.com</span></a>
+          </p>
+          <ul class="trial-points">
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              شهر تجربة كامل دون أي دفع
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              نجهّز لك النظام ونعلّمك وتسجّل عمالك بنفسك من لوحة الإدارة وبياناتك عندك، أو نساعدك في الإعداد الأول بملف من عندك بعد الاتفاق — القرار لك، والتدريب الأساسي مجانًا للعملاء الأوائل
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              بعد التجربة: باقات شهرية ثابتة تبدأ من 299 ريالًا، وإلغاء في أي وقت — أسعار إطلاق قابلة للتعديل
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              لكل شركة حسابها الخاص المعزول باسمها، وبياناتها لا يراها غيرها
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              نتواصل معك قبل انتهاء الشهر: لا خصم ولا تجديد تلقائي دون موافقتك، وإن لم تكمل تُحفظ بياناتك 30 يومًا لإعادة التفعيل أو طلب نسخة ثم تُحذف
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              أربع لغات جاهزة الآن، ونضيف عند الطلب الفارسية أو البنغالية أو غيرها حسب جنسيات عمالك
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#231a00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              إمكان إضافة مساعد ذكاء اصطناعي في تطبيق شركتك أو موقعها — اختر ما يناسبك في النموذج
+            </li>
+          </ul>
+        </div>
+        <form class="trial-form" id="trialForm" novalidate>
+          <h3>بيانات طلب التجربة</h3>
+          <p>املأ الحقول ثم اضغط «إرسال الطلب عبر واتساب» ليُفتح واتساب ميدان تك (<span dir="ltr">0510384871</span>) بنص الطلب مجهّزًا، أو انسخ النص وأرسله بنفسك.</p>
+          <div class="field">
+            <label for="companyName">اسم الشركة أو المؤسسة *</label>
+            <input type="text" id="companyName" autocomplete="organization" required placeholder="مثال: مؤسسة للمقاولات" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">اسم المسؤول *</label>
+              <input type="text" id="contactName" autocomplete="name" required placeholder="مثال: أبو محمد" />
+            </div>
+            <div class="field">
+              <label for="contactPhone">رقم الجوال / واتساب *</label>
+              <input type="tel" id="contactPhone" autocomplete="tel" required dir="ltr" style="text-align:right" inputmode="tel" placeholder="05xxxxxxxx" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="workersCount">عدد العمال تقريبًا</label>
+              <input type="number" id="workersCount" min="1" max="5000" step="1" inputmode="numeric" placeholder="50" />
+            </div>
+            <div class="field">
+              <label for="cityName">المدينة أو منطقة العمل</label>
+              <input type="text" id="cityName" autocomplete="address-level2" placeholder="مثال: الرياض" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="activityType">نشاط الشركة</label>
+            <select id="activityType">
+              <option value="" selected>اختر النشاط</option>
+              <option value="مقاولات">مقاولات</option>
+              <option value="تأجير معدات ثقيلة">تأجير معدات ثقيلة</option>
+              <option value="مقاولات ومعدات">مقاولات ومعدات</option>
+              <option value="نشاط آخر">نشاط آخر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="languagesNeeded">لغات عمالك المطلوبة</label>
+            <input type="text" id="languagesNeeded" placeholder="مثال: أردو وبشتو" />
+            <p class="hint">الجاهز الآن: العربية والإنجليزية والأردو والبشتو — واذكر أي لغة أخرى تريد إضافتها كالفارسية أو البنغالية.</p>
+          </div>
+          <div class="field">
+            <label for="aiAssistant">مساعد الذكاء الاصطناعي</label>
+            <select id="aiAssistant">
+              <option value="" selected>اختر ما يناسب شركتك</option>
+              <option value="نعم — في التطبيق">نعم — في تطبيق الشركة</option>
+              <option value="نعم — في الموقع">نعم — في موقع الشركة</option>
+              <option value="نعم — في التطبيق والموقع">نعم — في التطبيق والموقع معًا</option>
+              <option value="أريد معرفة التفاصيل أولًا">أريد معرفة التفاصيل أولًا</option>
+              <option value="لا، شكرًا">لا، شكرًا</option>
+            </select>
+            <p class="hint">مساعد يجيب المدير والعمال داخل التطبيق، أو يرد على عملائك في موقع شركتك — إضافة اختيارية تُتفق تفاصيلها معك.</p>
+          </div>
+          <button class="btn btn-yellow" type="submit">إرسال الطلب عبر واتساب</button>
+          <button class="btn btn-ghost" type="button" id="copyRequestBtn" style="width:100%;margin-top:10px">نسخ نص الطلب بدلًا من ذلك</button>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          <div class="request-text" id="requestWrap" hidden>
+            <label for="requestText">نص الطلب الجاهز — انسخه إن لم يُنسخ تلقائيًا</label>
+            <textarea id="requestText" rows="10" dir="rtl" readonly></textarea>
+          </div>
+          <p class="hint">عند الإرسال عبر واتساب سيظهر النص مجهّزًا في المحادثة؛ راجعه ثم اضغط إرسال، وسنرد عليك بترتيب بدء التجربة.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b class="brand-name"><span>ميدان تك</span><span class="brand-sep" aria-hidden="true">|</span><span dir="ltr">MaydanTech</span></b> — تطبيق حضور العمال، من مؤسسة مروان إبراهيم النحاس للمقاولات</span>
+    <a href="https://wa.me/966510384871" target="_blank" rel="noopener" style="font-weight:700">واتساب الأعمال: <span dir="ltr">0510384871</span></a>
+    <a href="mailto:maydantech.sa@gmail.com" style="font-weight:700;overflow-wrap:anywhere">البريد: <span dir="ltr">maydantech.sa@gmail.com</span></a>
+    <span>حضور موثّق بالصورة، بلغة العامل، حتى دون إنترنت — أسعار الإطلاق قابلة للتعديل</span>
+    <a href="#top" style="font-weight:700">العودة إلى الأعلى ↑</a>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/966510384871?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%20%D9%85%D9%86%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%AA%D9%83." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب ميدان تك على الرقم 0510384871" title="واتساب ميدان تك">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg>
+</a>
+
+
+<script data-hatch-cvm-bundle>(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+(function () {
+  var waFloat = document.querySelector(".wa-float");
+  if (waFloat) {
+    var waTimer = null;
+    var trialVisible = false;
+    function updateWaFloat() {
+      var fieldFocused = document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+      var shouldShow = !trialVisible && !fieldFocused;
+      waFloat.classList.toggle("is-hidden", !shouldShow);
+    }
+    waFloat.classList.add("is-hidden");
+    window.addEventListener("scroll", function () {
+      waFloat.classList.add("is-hidden");
+      window.clearTimeout(waTimer);
+      waTimer = window.setTimeout(updateWaFloat, 650);
+    }, {
+      passive: true
+    });
+    document.addEventListener("focusin", updateWaFloat);
+    document.addEventListener("focusout", function () {
+      window.clearTimeout(waTimer);
+      waTimer = window.setTimeout(updateWaFloat, 250);
+    });
+    var trialSection = document.getElementById("trial");
+    if (trialSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        trialVisible = entries[0].isIntersecting;
+        updateWaFloat();
+      }, {
+        threshold: 0.06
+      }).observe(trialSection);
+    }
+    updateWaFloat();
+  }
+  var dict = {
+    ar: {
+      dir: "rtl",
+      greet: "أهلاً بك",
+      sub: "سجّل حضورك لهذا اليوم",
+      meter: "قراءة العدّاد",
+      checkin: "تسجيل الحضور",
+      checkout: "تسجيل الانصراف",
+      attendance: "حضوري",
+      salary: "راتبي",
+      docs: "مستنداتي",
+      help: "مساعدة",
+      offline: "محفوظ دون إنترنت — سيُرسل تلقائيًا عند عودة الاتصال",
+      demoIn: "هذا نموذج توضيحي — في التطبيق تُفتح الكاميرا لالتقاط صورة الحضور مع قراءة العدّاد.",
+      demoOut: "هذا نموذج توضيحي — في التطبيق تُفتح الكاميرا لالتقاط صورة الانصراف مع قراءة العدّاد.",
+      demoAttendance: "في التطبيق يرى العامل هنا حضور الشهر وساعات عمله وأرباحه أولًا بأول.",
+      demoSalary: "في التطبيق يرى العامل هنا قسيمة راتبه ويوقّع عليها، ومستحقات نهاية خدمته.",
+      demoDocs: "في التطبيق يرى العامل هنا إقامته ورخصته وبطاقة السائق، مع تنبيه قبل انتهائها.",
+      demoHelp: "في التطبيق ينطق زر المساعدة شرح كل خطوة بصوت واضح بلغة العامل."
+    },
+    en: {
+      dir: "ltr",
+      greet: "Welcome",
+      sub: "Record your attendance for today",
+      meter: "Meter reading",
+      checkin: "Check in",
+      checkout: "Check out",
+      attendance: "Attendance",
+      salary: "Salary",
+      docs: "Documents",
+      help: "Help",
+      offline: "Saved offline — will send automatically when connection returns",
+      demoIn: "Demo only — in the app, the camera opens to take the check-in photo with the meter reading.",
+      demoOut: "Demo only — in the app, the camera opens to take the check-out photo with the meter reading.",
+      demoAttendance: "In the app, the worker sees this month's attendance, work hours and earnings here.",
+      demoSalary: "In the app, the worker sees and signs the salary slip here, plus end-of-service dues.",
+      demoDocs: "In the app, the worker sees the iqama, licence and driver card here, with expiry alerts.",
+      demoHelp: "In the app, the help button speaks each step aloud in the worker's language."
+    },
+    ur: {
+      dir: "rtl",
+      greet: "خوش آمدید",
+      sub: "آج کی حاضری درج کریں",
+      meter: "میٹر کی ریڈنگ",
+      checkin: "حاضری لگائیں",
+      checkout: "رخصتی درج کریں",
+      attendance: "حاضری",
+      salary: "تنخواہ",
+      docs: "دستاویزات",
+      help: "مدد",
+      offline: "انٹرنیٹ کے بغیر محفوظ — رابطہ واپس آنے پر خودکار طور پر بھیجا جائے گا",
+      demoIn: "یہ صرف نمونہ ہے — اصل ایپ میں حاضری کی تصویر اور میٹر ریڈنگ کے لیے کیمرہ کھلتا ہے۔",
+      demoOut: "یہ صرف نمونہ ہے — اصل ایپ میں رخصتی کی تصویر اور میٹر ریڈنگ کے لیے کیمرہ کھلتا ہے۔",
+      demoAttendance: "اصل ایپ میں کارکن یہاں مہینے کی حاضری، کام کے گھنٹے اور کمائی دیکھتا ہے۔",
+      demoSalary: "اصل ایپ میں کارکن یہاں تنخواہ کی پرچی دیکھ کر دستخط کرتا ہے اور اختتامی مستحقات بھی۔",
+      demoDocs: "اصل ایپ میں کارکن یہاں اقامہ، لائسنس اور ڈرائیور کارڈ دیکھتا ہے، ختم ہونے سے پہلے تنبیہ کے ساتھ۔",
+      demoHelp: "اصل ایپ میں مدد کا بٹن ہر قدم کارکن کی زبان میں آواز سے سمجھاتا ہے۔"
+    },
+    ps: {
+      dir: "rtl",
+      greet: "ښه راغلاست",
+      sub: "نننۍ حاضري ثبت کړئ",
+      meter: "د میټر لوستل",
+      checkin: "حاضري ثبت کړئ",
+      checkout: "وتل ثبت کړئ",
+      attendance: "حاضري",
+      salary: "معاش",
+      docs: "اسناد",
+      help: "مرسته",
+      offline: "له انټرنېټ پرته خوندي شو — اړیکه بېرته راشي نو په خپله به واستول شي",
+      demoIn: "دا یوازې نمونه ده — په اصلي اپ کې د حاضري عکس او د میټر لوستلو لپاره کامره پرانیستل کېږي۔",
+      demoOut: "دا یوازې نمونه ده — په اصلي اپ کې د وتلو عکس او د میټر لوستلو لپاره کامره پرانیستل کېږي۔",
+      demoAttendance: "په اصلي اپ کې کارګر دلته د میاشتې حاضري، د کار ساعتونه او ګټه ویني۔",
+      demoSalary: "په اصلي اپ کې کارګر دلته د معاش پاڼه ویني او لاسلیک کوي یې، او د خدمت د پای حقونه هم۔",
+      demoDocs: "په اصلي اپ کې کارګر دلته اقامه، جواز او د چلوونکي کارت ویني، له ختمېدو مخکې له خبرتیا سره۔",
+      demoHelp: "په اصلي اپ کې د مرستې تڼۍ هر ګام د کارګر په ژبه په غږ تشریح کوي۔"
+    }
+  };
+  var screen = document.getElementById("phoneScreen");
+  var screenMsg = document.getElementById("screenMsg");
+  var currentLang = "ar";
+  var pills = document.querySelectorAll(".lang-pills button");
+  pills.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lang = btn.getAttribute("data-lang");
+      var t = dict[lang];
+      if (!t) return;
+      currentLang = lang;
+      if (screenMsg) {
+        screenMsg.hidden = true;
+        screenMsg.textContent = "";
+      }
+      pills.forEach(function (b) {
+        __tunnel.setAttr(b, "aria-pressed", b === btn ? "true" : "false");
+      });
+      __tunnel.setAttr(screen, "lang", lang);
+      __tunnel.setAttr(screen, "dir", t.dir);
+      screen.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+    });
+  });
+  document.querySelectorAll("[data-demo]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!screenMsg) return;
+      var kind = btn.getAttribute("data-demo");
+      var t = dict[currentLang] || dict.ar;
+      var msgs = {
+        "in": t.demoIn,
+        "out": t.demoOut,
+        attendance: t.demoAttendance,
+        salary: t.demoSalary,
+        docs: t.demoDocs,
+        help: t.demoHelp
+      };
+      screenMsg.textContent = msgs[kind] || t.demoHelp;
+      screenMsg.hidden = false;
+    });
+  });
+  var aiExamples = {
+    absent: {
+      q: "من تغيّب اليوم؟",
+      a: "سجّل <b>28 عاملًا</b> حضورهم حتى الآن، وعاملان لم يسجّلا بعد: أحدهما قدّم عذرًا صوتيًا بانتظار اعتمادك. هل تريد أن أرسل تذكيرًا للآخر؟"
+    },
+    week: {
+      q: "لخّص لي هذا الأسبوع",
+      a: "الحضور منتظم في موقعين، و<b>ساعات العمل الإضافي</b> تركّزت يومي الثلاثاء والأربعاء. تنبيه واحد يحتاجك: <b>إقامة عامل تنتهي بعد 12 يومًا</b>، فهل أجهّز لك قائمة التجديد؟"
+    },
+    diesel: {
+      q: "كم صرفنا ديزل هذا الشهر؟",
+      a: "مجموع إيصالات الديزل المرفوعة هذا الشهر <b>موزّع على معداتك</b>، وأعلى استهلاك عند القلاب الذي يعمل في الموقع البعيد. أستطيع ترتيبها لك معدةً معدةً ومقارنتها بالشهر الماضي."
+    },
+    message: {
+      q: "اكتب رسالة للعمال",
+      a: "جهّزت لك مسودة: «غدًا يبدأ العمل الساعة السادسة صباحًا في الموقع الرئيسي، ومن يحتاج عذرًا يقدّمه من التطبيق». أترجمها أيضًا إلى <b>الأردو والبشتو</b>، وتراجعها قبل الإرسال."
+    }
+  };
+  var aiQuestion = document.getElementById("aiQuestion");
+  var aiAnswer = document.getElementById("aiAnswer");
+  var aiChips = document.querySelectorAll("[data-ai-q]");
+  aiChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var ex = aiExamples[chip.getAttribute("data-ai-q")];
+      if (!ex || !aiQuestion || !aiAnswer) return;
+      aiChips.forEach(function (c) {
+        __tunnel.setAttr(c, "aria-pressed", c === chip ? "true" : "false");
+      });
+      aiQuestion.textContent = ex.q;
+      __tunnel.setInnerHTML(aiAnswer, ex.a, "innerHTML");
+    });
+  });
+  var PLANS = [{
+    max: 20,
+    name: "الأساسية",
+    price: 299
+  }, {
+    max: 50,
+    name: "النمو",
+    price: 499
+  }, {
+    max: 100,
+    name: "الاحترافية",
+    price: 899
+  }];
+  function planFor(workers) {
+    for (var i = 0; i < PLANS.length; i++) {
+      if (workers <= PLANS[i].max) return PLANS[i];
+    }
+    return null;
+  }
+  var num = document.getElementById("workersNum");
+  var range = document.getElementById("workersRange");
+  var planOut = document.getElementById("planOut");
+  var planNote = document.getElementById("planNote");
+  var monthlyOut = document.getElementById("monthlyOut");
+  var monthlyNote = document.getElementById("monthlyNote");
+  var yearlyOut = document.getElementById("yearlyOut");
+  var yearlyNote = document.getElementById("yearlyNote");
+  function fmt(n) {
+    return n.toLocaleString("en-US");
+  }
+  function workersLabel(n) {
+    if (n === 1) return "عاملًا واحدًا";
+    if (n === 2) return "عاملين";
+    if (n >= 3 && n <= 10) return n + " عمال";
+    return n + " عاملًا";
+  }
+  function clearCalc() {
+    planOut.textContent = "—";
+    planNote.textContent = "اكتب عدد العمال لاقتراح الباقة";
+    monthlyOut.textContent = "—";
+    monthlyNote.textContent = "اكتب عدد العمال لعرض التكلفة";
+    yearlyOut.textContent = "—";
+    yearlyNote.textContent = "السنوي بعشرة أشهر بدل اثني عشر";
+  }
+  function updateCalc(workers) {
+    workers = Math.round(Number(workers));
+    if (!isFinite(workers) || workers <= 0) {
+      clearCalc();
+      return 0;
+    }
+    workers = Math.min(2000, workers);
+    var plan = planFor(workers);
+    if (!plan) {
+      planOut.textContent = "سعر خاص";
+      planNote.textContent = "لأكثر من 100 عامل — اطلب عرضك من أسفل الصفحة";
+      monthlyOut.textContent = "سعر خاص";
+      monthlyNote.textContent = "يُتفق عليه حسب عدد العمال والمواقع";
+      yearlyOut.textContent = "سعر خاص";
+      yearlyNote.textContent = "مع شهرين مجانًا عند الاشتراك السنوي";
+      return workers;
+    }
+    planOut.textContent = plan.name;
+    planNote.textContent = "حتى " + plan.max + " عاملًا — تناسب " + workersLabel(workers);
+    monthlyOut.textContent = fmt(plan.price) + " ريالًا";
+    monthlyNote.textContent = "باقة " + plan.name + " الثابتة شهريًا";
+    yearlyOut.textContent = fmt(plan.price * 10) + " ريالًا";
+    yearlyNote.textContent = "تدفع 10 أشهر بدل 12 — توفّر " + fmt(plan.price * 2) + " ريالًا";
+    return workers;
+  }
+  function syncCalc(workers, source) {
+    var raw = String(workers == null ? "" : workers).trim();
+    if (raw === "") {
+      if (source !== "num") num.value = "";
+      range.value = "0";
+      clearCalc();
+      return 0;
+    }
+    var value = Math.round(Number(raw));
+    if (!isFinite(value) || value <= 0) {
+      if (source !== "num") num.value = "0";
+      range.value = "0";
+      clearCalc();
+      return 0;
+    }
+    value = Math.min(2000, value);
+    if (source !== "num") num.value = String(value);
+    range.value = String(Math.min(300, value));
+    return updateCalc(value);
+  }
+  if (num && range) {
+    num.addEventListener("input", function () {
+      syncCalc(num.value, "num");
+    });
+    num.addEventListener("change", function () {
+      var value = syncCalc(num.value, "change");
+      num.value = String(value);
+    });
+    range.addEventListener("input", function () {
+      syncCalc(range.value, "range");
+    });
+    syncCalc(50, "init");
+  }
+  var selectedPlan = null;
+  var refreshRequest = null;
+  document.querySelectorAll("[data-plan-workers]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var workers = parseInt(link.getAttribute("data-plan-workers"), 10);
+      var wc = document.getElementById("workersCount");
+      if (wc && workers) wc.value = String(workers);
+      if (link.getAttribute("data-plan-special") === "true") {
+        selectedPlan = {
+          special: true,
+          max: null,
+          name: "سعر خاص",
+          price: null
+        };
+      } else {
+        selectedPlan = {
+          special: false,
+          max: workers,
+          name: link.getAttribute("data-plan-name") || "",
+          price: parseInt(link.getAttribute("data-plan-price"), 10) || null
+        };
+      }
+      if (refreshRequest) refreshRequest();
+    });
+  });
+  var form = document.getElementById("trialForm");
+  var status = document.getElementById("copyStatus");
+  if (form) {
+    var fields = {
+      company: document.getElementById("companyName"),
+      contact: document.getElementById("contactName"),
+      phone: document.getElementById("contactPhone"),
+      workers: document.getElementById("workersCount"),
+      city: document.getElementById("cityName"),
+      activity: document.getElementById("activityType"),
+      languages: document.getElementById("languagesNeeded"),
+      aiAssistant: document.getElementById("aiAssistant")
+    };
+    var requestWrap = document.getElementById("requestWrap");
+    var requestText = document.getElementById("requestText");
+    var requestShown = false;
+    function normDigits(str) {
+      return String(str || "").replace(/[٠-٩]/g, function (d) {
+        return "٠١٢٣٤٥٦٧٨٩".indexOf(d);
+      }).replace(/[۰-۹]/g, function (d) {
+        return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);
+      });
+    }
+    function normalizeSaudiPhone(raw) {
+      var cleaned = normDigits(raw).trim().replace(/[\s\-()]/g, "");
+      var match = cleaned.match(/^(?:\+966|00966|966|0)(5\d{8})$/);
+      return match ? "0" + match[1] : null;
+    }
+    function clearRequest() {
+      if (requestWrap) requestWrap.hidden = true;
+      if (requestText) {
+        requestText.value = "";
+        requestText.textContent = "";
+      }
+    }
+    function buildRequest(options) {
+      options = options || {};
+      var company = fields.company.value.trim();
+      var contact = fields.contact.value.trim();
+      var phone = normalizeSaudiPhone(fields.phone.value);
+      var workersRaw = normDigits(fields.workers.value.trim());
+      var city = fields.city.value.trim();
+      var activity = fields.activity.value;
+      var languages = fields.languages ? fields.languages.value.trim() : "";
+      var aiAssistant = fields.aiAssistant ? fields.aiAssistant.value : "";
+      var errors = [];
+      var firstBad = null;
+      Object.keys(fields).forEach(function (k) {
+        fields[k].removeAttribute("aria-invalid");
+      });
+      function bad(el, msg) {
+        __tunnel.setAttr(el, "aria-invalid", "true");
+        errors.push(msg);
+        if (!firstBad) firstBad = el;
+      }
+      if (company.length < 2) bad(fields.company, "اكتب اسم الشركة أو المؤسسة");
+      if (contact.length < 2) bad(fields.contact, "اكتب اسم المسؤول");
+      if (!phone) {
+        bad(fields.phone, "اكتب رقم جوال سعودي صحيحًا يبدأ بـ05 ومكوّنًا من 10 أرقام، أو بصيغة +966");
+      }
+      var workers = workersRaw ? parseInt(workersRaw, 10) : 0;
+      if (workersRaw && (!/^\d+$/.test(workersRaw) || !workers || workers < 1 || workers > 5000)) {
+        bad(fields.workers, "عدد العمال يجب أن يكون بين 1 و5000");
+      }
+      if (errors.length) {
+        clearRequest();
+        if (options.showErrors !== false) {
+          status.className = "copy-status error";
+          status.textContent = errors.join("، ") + ".";
+        } else if (status.classList.contains("error")) {
+          status.textContent = errors.join("، ") + ".";
+        }
+        if (options.focus && firstBad) firstBad.focus();
+        return null;
+      }
+      if (status.classList.contains("error")) {
+        status.className = "copy-status";
+        status.textContent = "";
+      }
+      var lines = ["السلام عليكم ميدان تك، أرغب في طلب تجربة مجانية شهر لتطبيق حضور العمال.", "الشركة: " + company, "المسؤول: " + contact, "رقم الجوال / واتساب: " + phone, "النشاط: " + (activity || "—"), "عدد العمال تقريبًا: " + (workers ? workers : "—"), "المدينة / منطقة العمل: " + (city || "—"), "لغات العمال المطلوبة: " + (languages || "—"), "مساعد الذكاء الاصطناعي: " + (aiAssistant || "—")];
+      var plan = null;
+      if (selectedPlan && selectedPlan.special && workers > 100) {
+        lines.push("الباقة المختارة: أكثر من 100 عامل — أرغب في عرض سعر خاص لشركتي.");
+      } else if (selectedPlan && !selectedPlan.special && workers && workers <= selectedPlan.max) {
+        plan = selectedPlan;
+      } else if (workers) {
+        plan = planFor(workers);
+      }
+      if (plan) {
+        lines.push("الباقة المختارة بعد التجربة: " + plan.name + " (حتى " + plan.max + " عاملًا) بـ" + fmt(plan.price) + " ريالًا شهريًا بسعر الإطلاق.");
+      } else if (workers > 100 && !(selectedPlan && selectedPlan.special)) {
+        lines.push("عدد العمال أكثر من 100 — أرغب في عرض سعر خاص لشركتي.");
+      }
+      lines.push("بانتظار ردكم لترتيب بدء التجربة. شكرًا لكم.");
+      var text = lines.join("\n");
+      if (options.reveal !== false || requestShown) {
+        requestShown = true;
+        if (requestWrap) requestWrap.hidden = false;
+        if (requestText) {
+          requestText.value = text;
+          requestText.textContent = text;
+        }
+      }
+      return text;
+    }
+    function handleFormChange() {
+      var wasShown = requestShown || requestWrap && !requestWrap.hidden;
+      if (!wasShown && !status.classList.contains("error")) return;
+      var text = buildRequest({
+        showErrors: true,
+        reveal: wasShown
+      });
+      if (text && wasShown) {
+        status.className = "copy-status";
+        status.textContent = "تم تحديث نص الطلب بما يطابق الحقول — انسخه أو أرسله عبر واتساب.";
+      }
+    }
+    refreshRequest = handleFormChange;
+    Object.keys(fields).forEach(function (k) {
+      fields[k].addEventListener("input", function () {
+        fields[k].removeAttribute("aria-invalid");
+        if (k === "workers") {
+          var raw = normDigits(fields.workers.value.trim());
+          var count = /^\d+$/.test(raw) ? parseInt(raw, 10) : 0;
+          if (!count) {
+            selectedPlan = null;
+          } else if (count > 100) {
+            selectedPlan = {
+              special: true,
+              max: null,
+              name: "سعر خاص",
+              price: null
+            };
+          } else {
+            var matched = planFor(count);
+            selectedPlan = matched ? {
+              special: false,
+              max: matched.max,
+              name: matched.name,
+              price: matched.price
+            } : null;
+          }
+        }
+        handleFormChange();
+      });
+      fields[k].addEventListener("change", handleFormChange);
+    });
+    form.addEventListener("input", handleFormChange);
+    form.addEventListener("change", handleFormChange);
+    function copyRequest() {
+      var text = buildRequest({
+        focus: true
+      });
+      if (!text) return;
+      var ta = document.getElementById("requestText");
+      function done() {
+        status.className = "copy-status";
+        status.textContent = "تم نسخ نص الطلب — الصقه في رسالة وأرسله إلينا، وسنتواصل معك على رقمك.";
+      }
+      function manual() {
+        status.className = "copy-status error";
+        status.textContent = "تعذّر النسخ التلقائي — انسخ النص الظاهر أسفل الزر يدويًا ثم أرسله إلينا.";
+        ta.focus();
+        ta.select();
+      }
+      function fallback() {
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        if (ok) done();else manual();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+    var copyBtn = document.getElementById("copyRequestBtn");
+    if (copyBtn) copyBtn.addEventListener("click", copyRequest);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = buildRequest({
+        focus: true
+      });
+      if (!text) return;
+      status.className = "copy-status";
+      status.textContent = "جارٍ فتح واتساب ميدان تك بنص الطلب المجهّز — راجعه ثم اضغط إرسال. وإن لم يُفتح، انسخ النص الظاهر أسفل الزر.";
+      window.open("https://wa.me/966510384871?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+  }
+})();</script>
+</body>
+</html>
