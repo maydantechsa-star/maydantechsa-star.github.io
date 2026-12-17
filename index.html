@@ -266,38 +266,22 @@ header{
 .setup-card h4{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-size:1.08rem;line-height:1.4;margin:5px 0 0}
 .setup-card p{color:var(--muted);font-size:.94rem;margin-top:7px}
 @media(max-width:720px){.setup-grid{grid-template-columns:minmax(0,1fr)}}
-.pricing-head{margin-top:62px}
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.price-card{
-  position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;
-  padding:30px 26px;display:flex;flex-direction:column;
-}
-.price-card.featured{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow)}
-.price-tag{
-  position:absolute;top:18px;inset-inline-end:18px;background:var(--yellow);color:#241a00;
-  border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800;
-}
-.price-card h3{font-size:1.2rem}
-.price-card .capacity{color:var(--muted);margin-top:4px}
-.price-card.featured .capacity{color:#cbd5f5}
-.price{display:flex;align-items:baseline;gap:7px;margin-top:22px}
-.price strong{font-family:"Cairo",sans-serif;font-size:2.65rem;line-height:1}
-.price span{color:var(--muted)}
-.price-card.featured .price span{color:#cbd5f5}
-.price-card ul{list-style:none;padding:0;margin:22px 0 26px;color:var(--muted);font-size:.94rem}
-.price-card.featured ul{color:#d6def8}
-.price-card li{display:flex;gap:8px;padding-block:4px}
-.price-card li::before{content:"✓";color:var(--yellow-ink);font-weight:900}
-.price-card.featured li::before{color:var(--yellow)}
-.price-annual{color:var(--muted);font-size:.92rem;margin-top:6px}
-.price-card.featured .price-annual{color:#cbd5f5}
-.price-card .btn{margin-top:auto;width:100%}
-.pricing-note{text-align:center;color:var(--muted);margin-top:22px}
-.pricing-note strong{color:var(--ink)}
+.solution-head{margin-top:62px}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.solution-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column}
+.solution-card.featured{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow)}
+.solution-step{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#241a00;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.1rem;margin-bottom:18px}
+.solution-card h3{font-size:1.2rem}
+.solution-card p{color:var(--muted);margin-top:10px}
+.solution-card.featured p{color:#d6def8}
+.solution-note{text-align:center;color:var(--muted);margin-top:22px}
+.solution-note strong{color:var(--ink)}
+.solution-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.solution-actions .btn{max-width:100%;overflow-wrap:anywhere;text-align:center}
 @media(max-width:920px){
   .app-intro{grid-template-columns:1fr}
   .features{grid-template-columns:1fr 1fr}
-  .pricing{grid-template-columns:1fr}
+  .solution-grid{grid-template-columns:1fr}
   .language-box{grid-template-columns:1fr}
   .langs{justify-content:flex-start;max-width:none}
 }
@@ -554,16 +538,6 @@ header{
 footer .footer-wa{margin-top:8px}
 footer .footer-wa a{color:var(--yellow-soft);font-weight:700}
 footer .footer-wa a:hover{text-decoration:underline}
-.selected-plan{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(245,185,33,.18);border:1px solid rgba(245,185,33,.55);
-  border-radius:14px;padding:11px 14px;font-weight:700;color:#182248;font-size:.94rem;line-height:1.65;
-}
-.selected-plan[hidden]{display:none}
-.selected-plan button{
-  flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(122,82,0,.35);
-  background:#fff;color:#7a5200;font-size:1.1rem;line-height:1;display:grid;place-items:center;
-}
 .copy-status{min-height:1.8em;text-align:center;font-weight:700;color:#1c7c3c;font-size:.94rem}
 .copy-status.warn{color:#b3261e}
 @media(max-width:900px){
@@ -738,13 +712,13 @@ footer .institution{color:#d6def8;font-weight:600}
           <p class="lead">تطبيق يعمل على هاتف كل عامل، فيسجّل حضوره وانصرافه بنفسه، وتصل البيانات إلى إدارة شركتكم مباشرة. لكل شركة حسابها الخاص المعزول، وعمالها وبياناتها لا تظهر لغيرها، وبياناتكم عندكم وفي حسابكم.</p>
 
           <div class="offer-strip">
-            <strong>عرض الإطلاق</strong>
-            <p>شهر تجربة مجاني لأول 5 شركات، مع تجهيز النظام والتدريب الأساسي مجانًا للعملاء الأوائل.</p>
+            <strong>حل على احتياجكم</strong>
+            <p>لا نفرض نظامًا واحدًا على الجميع؛ نفهم نشاط شركتكم ومشكلتها وطريقة عملها أولًا، ثم نقترح الحل المناسب وعرض السعر.</p>
           </div>
 
           <div class="app-actions">
             <a class="btn btn-yellow" href="app/">افتح موقع التطبيق</a>
-            <a class="btn btn-outline" href="#pricing">شاهد الباقات</a>
+            <a class="btn btn-outline" href="#custom-solution">كيف نبني الحل؟</a>
           </div>
         </div>
 
@@ -837,60 +811,35 @@ footer .institution{color:#d6def8;font-weight:600}
         </div>
       </div>
 
-      <div class="section-head center pricing-head" id="pricing">
-        <span class="section-label">باقات التطبيق</span>
-        <h2>باقة واضحة بحسب عدد عمالكم</h2>
-        <p>كل مميزات التطبيق مشمولة في كل باقة دون استثناء، والفرق الوحيد هو عدد العمال. شهر تجربة مجاني لأول 5 شركات، والاشتراك السنوي يمنحكم شهرين مجانًا.</p>
+      <div class="section-head center solution-head" id="custom-solution">
+        <span class="section-label">حل خاص لشركتكم</span>
+        <h2>نبني الحل على احتياج شركتك</h2>
+        <p>كل شركة لها نشاطها وطريقة عملها ومشكلتها. لذلك لا نعلن سعرًا ثابتًا للجميع؛ نبدأ بفهم ما تحتاجونه فعلًا، ثم نقترح الحل المناسب وعرض السعر بوضوح قبل أي اتفاق.</p>
       </div>
 
-      <div class="pricing">
-        <article class="price-card">
-          <h3>الأساسية</h3>
-          <p class="capacity">حتى 20 عاملًا</p>
-          <div class="price"><strong>299</strong><span>ريالًا / شهر</span></div>
-          <p class="price-annual">أو 2,990 ريالًا سنويًا — شهران مجانًا</p>
-          <ul>
-            <li>كل مميزات التطبيق دون استثناء</li>
-            <li>حساب خاص معزول لشركتكم</li>
-            <li>حضور وانصراف بالصورة، ويعمل دون إنترنت</li>
-            <li>رواتب ومستندات وتنبيهات ورسائل مع الإدارة</li>
-            <li>العربية والإنجليزية والأردو والبشتو، ولغات أخرى عند الطلب</li>
-          </ul>
-          <a class="btn btn-outline" href="#contact" data-request="تجربة التطبيق" data-plan="الأساسية — حتى 20 عاملًا — 299 ريالًا شهريًا أو 2,990 ريالًا سنويًا">اطلب التجربة المجانية</a>
+      <div class="solution-grid">
+        <article class="solution-card">
+          <span class="solution-step" aria-hidden="true">1</span>
+          <h3>نفهم نشاطك ومشكلتك</h3>
+          <p>نسمع منكم عن طبيعة العمل وأكبر مشكلة تريدون ترتيبها وطريقة إدارتكم الحالية، حتى يكون الحل على مقاس شغلكم لا نسخة مفروضة عليكم.</p>
         </article>
-
-        <article class="price-card featured">
-          <span class="price-tag">الأكثر طلبًا</span>
-          <h3>النمو</h3>
-          <p class="capacity">حتى 50 عاملًا</p>
-          <div class="price"><strong>499</strong><span>ريالًا / شهر</span></div>
-          <p class="price-annual">أو 4,990 ريالًا سنويًا — شهران مجانًا</p>
-          <ul>
-            <li>كل مميزات التطبيق دون استثناء</li>
-            <li>حساب خاص معزول لشركتكم</li>
-            <li>حضور وانصراف بالصورة، ويعمل دون إنترنت</li>
-            <li>رواتب ومستندات وتنبيهات ورسائل مع الإدارة</li>
-            <li>العربية والإنجليزية والأردو والبشتو، ولغات أخرى عند الطلب</li>
-          </ul>
-          <a class="btn btn-yellow" href="#contact" data-request="تجربة التطبيق" data-plan="النمو — حتى 50 عاملًا — 499 ريالًا شهريًا أو 4,990 ريالًا سنويًا">اطلب التجربة المجانية</a>
+        <article class="solution-card featured">
+          <span class="solution-step" aria-hidden="true">2</span>
+          <h3>نقترح الحل وعرض السعر</h3>
+          <p>بعد فهم الاحتياج وحجم العمل، نقترح الشاشات والمميزات المناسبة ونجهّز عرض سعر واضحًا، وأنتم تقررون إن كان يناسبكم قبل البدء.</p>
         </article>
-
-        <article class="price-card">
-          <h3>الاحترافية</h3>
-          <p class="capacity">حتى 100 عاملًا</p>
-          <div class="price"><strong>899</strong><span>ريالًا / شهر</span></div>
-          <p class="price-annual">أو 8,990 ريالًا سنويًا — شهران مجانًا</p>
-          <ul>
-            <li>كل مميزات التطبيق دون استثناء</li>
-            <li>حساب خاص معزول لشركتكم</li>
-            <li>حضور وانصراف بالصورة، ويعمل دون إنترنت</li>
-            <li>رواتب ومستندات وتنبيهات ورسائل مع الإدارة</li>
-            <li>العربية والإنجليزية والأردو والبشتو، ولغات أخرى عند الطلب</li>
-          </ul>
-          <a class="btn btn-outline" href="#contact" data-request="تجربة التطبيق" data-plan="الاحترافية — حتى 100 عاملًا — 899 ريالًا شهريًا أو 8,990 ريالًا سنويًا">اطلب التجربة المجانية</a>
+        <article class="solution-card">
+          <span class="solution-step" aria-hidden="true">3</span>
+          <h3>نبني ونجرّب معك</h3>
+          <p>نبني الحل على دفعات ونجرّبه معكم، مع حساب خاص وبيانات معزولة لشركتكم، وخيار تسجيل العمال بأنفسكم أو مساعدتكم في الإعداد الأول بعد الاتفاق.</p>
         </article>
       </div>
-      <p class="pricing-note">أكثر من 100 عامل؟ <strong>تواصلوا معنا لسعر خاص يناسب حجم شركتكم.</strong></p>
+      <p class="solution-note"><strong>لا نطلب معلومات حساسة في أول تواصل.</strong> يكفي أن تخبرونا بنشاط الشركة والمشكلة التي تريدون حلها، والتفاصيل تأتي لاحقًا بعد الثقة والاتفاق.</p>
+      <div class="solution-actions">
+        <a class="btn btn-yellow" href="#contact" data-request="تطبيق حضور العمال">تحدثوا معنا عن احتياجكم</a>
+        <a class="btn btn-outline" href="https://wa.me/966510384871?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%AD%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A%20%D9%85%D9%86%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%AA%D9%83." target="_blank" rel="noopener">واتساب: <span dir="ltr">0510384871</span></a>
+        <a class="btn btn-outline" href="mailto:maydantech.sa@gmail.com">البريد: <span dir="ltr">maydantech.sa@gmail.com</span></a>
+      </div>
     </div>
   </section>
 
@@ -1128,8 +1077,8 @@ footer .institution{color:#d6def8;font-weight:600}
           <p>اللغات الجاهزة هي العربية والإنجليزية والأردو والبشتو. ونضيف لشركتكم الفارسية والبنغالية وأي لغة أخرى تحتاجها عمالتكم عند الطلب.</p>
         </details>
         <details class="faq">
-          <summary>ماذا يحدث بعد شهر التجربة المجاني؟</summary>
-          <p>نتواصل معكم قبل انتهاء الشهر لمعرفة قراركم. إن أعجبكم التطبيق ودفعتم الاشتراك، تكملون بالحساب والبيانات نفسها. وإن لم تكملوا، يتوقف الحساب بعد انتهاء التجربة دون تجديد أو خصم تلقائي، ونحفظ بياناتكم 30 يومًا لو غيّرتم رأيكم أو طلبتم نسخة، ثم تُحذف.</p>
+          <summary>كيف يُحدَّد سعر الحل المناسب لشركتنا؟</summary>
+          <p>لا نعلن سعرًا ثابتًا لأن احتياج كل شركة مختلف. نفهم أولًا نشاطكم ومشكلتكم وطريقة عملكم وحجم العمل، ثم نقترح الحل المناسب ونجهّز عرض سعر واضحًا قبل أي اتفاق، وأنتم تقررون إن كان يناسبكم.</p>
         </details>
         <details class="faq">
           <summary>هل تصنعون مقاطع تعليمية لعمالنا؟</summary>
@@ -1154,10 +1103,10 @@ footer .institution{color:#d6def8;font-weight:600}
         <div class="contact-copy">
           <span class="section-label">تواصل</span>
           <h2>أخبرونا بما تحتاجونه، ونرد عليكم بالخطوة التالية</h2>
-          <p>سواء كنتم تطلبون معدة لموقع عمل، أو تجربة تطبيق حضور العمال، أو مقطعًا تعليميًا، أو مساعد ذكاء اصطناعي لموقعكم أو تطبيقكم، أو خدمة رقمية لشركتكم، اختاروا نوع الطلب واكتبوا التفاصيل الأساسية، ثم أرسلوه مباشرة إلى واتساب الأعمال بضغطة واحدة، وسنراجع طلبكم ونجهّز الرد أو عرض السعر المناسب.</p>
+          <p>سواء كنتم تطلبون معدة لموقع عمل، أو تطبيق حضور العمال، أو مقطعًا تعليميًا، أو مساعد ذكاء اصطناعي لموقعكم أو تطبيقكم، أو خدمة رقمية لشركتكم، اختاروا نوع الطلب واكتبوا التفاصيل الأساسية، ثم أرسلوه مباشرة إلى واتساب الأعمال بضغطة واحدة، وسنراجع طلبكم ونجهّز الرد أو عرض السعر المناسب.</p>
           <div class="contact-types" role="group" aria-label="اختيار نوع الطلب">
             <button type="button" data-request-type="طلب معدة" aria-pressed="true">طلب معدة</button>
-            <button type="button" data-request-type="تجربة التطبيق" aria-pressed="false">تجربة التطبيق</button>
+            <button type="button" data-request-type="تطبيق حضور العمال" aria-pressed="false">تطبيق حضور العمال</button>
             <button type="button" data-request-type="مقطع تعليمي" aria-pressed="false">مقطع تعليمي</button>
             <button type="button" data-request-type="مساعد ذكاء اصطناعي" aria-pressed="false">مساعد ذكاء اصطناعي</button>
             <button type="button" data-request-type="عرض سعر لخدمة رقمية" aria-pressed="false">عرض سعر لخدمة رقمية</button>
@@ -1180,10 +1129,6 @@ footer .institution{color:#d6def8;font-weight:600}
           <p>اكتبوا التفاصيل، وسيُفتح واتساب الأعمال بالنص جاهزًا للإرسال بضغطة واحدة.</p>
 
           <form class="request-form" id="requestForm">
-            <div class="selected-plan" id="selectedPlan" hidden>
-              <span id="selectedPlanText"></span>
-              <button type="button" id="clearPlanBtn" aria-label="إلغاء اختيار الباقة">×</button>
-            </div>
             <label>الاسم أو الشركة
               <input id="reqName" type="text" autocomplete="organization" placeholder="مثال: شركة … للمقاولات">
             </label>
@@ -1353,9 +1298,9 @@ var requestHints = {
     hint: 'اذكروا نوع المعدة (قلاب / لودر / شيول)، ومدينة موقع العمل، ومدة التأجير المطلوبة.',
     placeholder: 'مثال: نحتاج قلابين في الرياض لمدة شهر…'
   },
-  'تجربة التطبيق': {
-    hint: 'اذكروا لغات عمالكم وما تحتاجونه، وسنجهّز لكم شهر التجربة المجاني. تسجيل العمال بيدكم من لوحة الإدارة، أو نعينكم في الإعداد الأول بطلبكم بعد الاتفاق.',
-    placeholder: 'مثال: عمالنا يتكلمون الأردو والبشتو، ونريد تجربة التطبيق…'
+  'تطبيق حضور العمال': {
+    hint: 'اذكروا نشاط شركتكم وأكبر مشكلة تريدون حلها ولغات عمالكم. لا حاجة لمعلومات حساسة في أول تواصل؛ نفهم الاحتياج أولًا ثم نقترح الحل وعرض السعر.',
+    placeholder: 'مثال: عندنا شركة مقاولات، وأكبر مشكلة عندنا متابعة الحضور والرواتب، وعمالنا يتكلمون الأردو والبشتو…'
   },
   'مقطع تعليمي': {
     hint: 'اذكروا موضوع المقطع ولغة التعليق الصوتي (الأردو / البشتو / لغة أخرى).',
@@ -1378,13 +1323,9 @@ var reqDetails = document.getElementById('reqDetails');
 var reqHint = document.getElementById('reqHint');
 var reqPreview = document.getElementById('reqPreview');
 var copyStatus = document.getElementById('copyStatus');
-var selectedPlan = '';
-var selectedPlanBox = document.getElementById('selectedPlan');
-var selectedPlanText = document.getElementById('selectedPlanText');
 
 function requestText() {
   var lines = ['السلام عليكم، أرغب في: ' + requestType];
-  if (selectedPlan && requestType === 'تجربة التطبيق') lines.push('الباقة المختارة: ' + selectedPlan);
   if (reqName.value.trim()) lines.push('الاسم / الشركة: ' + reqName.value.trim());
   if (reqCity.value.trim()) lines.push('المدينة: ' + reqCity.value.trim());
   lines.push('التفاصيل: ' + (reqDetails.value.trim() || '…'));
@@ -1395,19 +1336,6 @@ function clearCopyStatus() {
   copyStatus.textContent = '';
   copyStatus.classList.remove('warn');
 }
-
-function setSelectedPlan(plan) {
-  selectedPlan = plan || '';
-  selectedPlanBox.hidden = !selectedPlan;
-  selectedPlanText.textContent = selectedPlan ? 'الباقة المختارة: ' + selectedPlan : '';
-  clearCopyStatus();
-  refreshRequest();
-}
-
-document.getElementById('clearPlanBtn').addEventListener('click', function () {
-  setSelectedPlan('');
-  reqDetails.focus();
-});
 
 function refreshRequest() {
   reqPreview.textContent = requestText();
@@ -1429,7 +1357,6 @@ function setRequestType(type) {
 typeButtons.forEach(function (btn) {
   btn.addEventListener('click', function () {
     setRequestType(btn.getAttribute('data-request-type'));
-    setSelectedPlan('');
   });
 });
 
@@ -1437,7 +1364,6 @@ typeButtons.forEach(function (btn) {
 document.querySelectorAll('[data-request]').forEach(function (link) {
   link.addEventListener('click', function () {
     setRequestType(link.getAttribute('data-request'));
-    setSelectedPlan(link.getAttribute('data-plan') || '');
   });
 });
 
@@ -1528,10 +1454,10 @@ var chatRules = [
     answer: 'يقدر يرد على أسئلة عملائكم المتكررة عن خدماتكم وأسعاركم المعتمدة وطريقة الطلب في أي وقت، ويجمع بيانات العميل ويحوّل طلبه إلى واتسابكم جاهزًا ومرتبًا. وداخل تطبيق العمال يساعد كل عامل بلغته، فتقل الأسئلة المتكررة على فريقكم. وهو ميزة اختيارية لا تُفعّل إلا بموافقتكم، ويعمل بصلاحيات كل مستخدم.' },
   { keys: ['نبدأ', 'البدء', 'ابدأ', 'أبدأ', 'خطوة', 'كيف'],
     answer: 'نبدأ بفهم نشاط شركتكم وأكبر مشكلة تريدون حلها، ثم نرتب معكم معلومات خدماتكم والأسئلة التي تتكرر عليكم، ونضيف المساعد إلى موقعكم أو تطبيقكم بموافقتكم ونجرّبه معكم قبل الإطلاق. اضغطوا «اطلب مساعدًا لشركتك» واكتبوا نشاطكم، ونرد عليكم بالخطوة التالية.' },
-  { keys: ['سعر', 'أسعار', 'اسعار', 'باقة', 'باقات', 'كم يكلف', 'تكلفة'],
-    answer: 'سعر المساعد يعتمد على احتياج شركتكم وحجم العمل، فلا نعطي رقمًا قبل أن نفهم المطلوب. أما باقات تطبيق حضور العمال فهي: حتى 20 عاملًا 299 ريالًا شهريًا، وحتى 50 عاملًا 499، وحتى 100 عامل 899، مع شهر تجربة مجاني لأول 5 شركات.' },
+  { keys: ['سعر', 'أسعار', 'اسعار', 'كم يكلف', 'تكلفة'],
+    answer: 'لا نعلن سعرًا ثابتًا، لأن كل شركة لها احتياجها وحجم عملها. نفهم نشاط شركتكم ومشكلتها وطريقة عملها أولًا، ثم نقترح الحل المناسب وعرض السعر بوضوح قبل أي اتفاق. تواصلوا معنا واتساب 0510384871 أو بريد maydantech.sa@gmail.com.' },
   { keys: ['حضور', 'تطبيق العمال', 'رواتب', 'راتب'],
-    answer: 'تطبيق حضور العمال يسجّل الحضور والانصراف بالصورة من هاتف كل عامل، ويعمل دون إنترنت، ويرى العامل ساعات الشهر وراتبه ومستنداته بلغته: العربية أو الإنجليزية أو الأردو أو البشتو. ولكل شركة حسابها الخاص المعزول. التفاصيل والباقات في قسم «تطبيق حضور العمال» في هذه الصفحة.' },
+    answer: 'تطبيق حضور العمال يسجّل الحضور والانصراف بالصورة من هاتف كل عامل، ويعمل دون إنترنت، ويرى العامل ساعات الشهر وراتبه ومستنداته بلغته: العربية أو الإنجليزية أو الأردو أو البشتو. ولكل شركة حسابها الخاص المعزول. وتفاصيل الحل على احتياج شركتكم في قسم «تطبيق حضور العمال» في هذه الصفحة.' },
   { keys: ['معدة', 'معدات', 'قلاب', 'لودر', 'شيول', 'تأجير'],
     answer: 'نوفر تأجير القلابات واللوادر والشيولات لأعمال النقل والحفر والتحميل والتسوية، ونغطي جميع مدن المملكة. اذكروا مدينة موقع العمل ونوع المعدة ومدة التأجير في نموذج التواصل، وسنؤكد التوفر وعرض السعر.' },
   { keys: ['مقطع', 'مقاطع', 'تعليمي', 'تدريب', 'سلامة'],
